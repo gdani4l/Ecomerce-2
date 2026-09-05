@@ -1,0 +1,72 @@
+<div class="admin-container">
+  <div class="admin-card">
+    <h2><i class="bi bi-cash-coin me-2"></i>Ganancias de la Tienda</h2>
+    <p class="subtitle">
+      Ingresos de la página provenientes únicamente de las <strong>comisiones (10%)</strong> sobre pedidos PAGADOS.
+    </p>
+
+    <!-- Selector de periodo -->
+    <div class="periodo-tabs">
+      @for (p of periodos; track p.valor) {
+        <button class="periodo-btn" [class.activo]="periodo === p.valor" (click)="cambiarPeriodo(p.valor)">
+          {{ p.etiqueta }}
+        </button>
+      }
+    </div>
+
+    @if (cargando) {
+      <div class="estado-vacio">
+        <div class="spinner"></div>
+        <p>Calculando ganancias...</p>
+      </div>
+    } @else if (datos) {
+
+      <div class="resumen-cards">
+        <div class="resumen-item comision">
+          <span class="resumen-label">Comisión total (ganancia tienda)</span>
+          <span class="resumen-valor">S/ {{ datos.comisionTotal | number:'1.2-2' }}</span>
+        </div>
+        <div class="resumen-item ventas">
+          <span class="resumen-label">Ventas brutas procesadas</span>
+          <span class="resumen-valor">S/ {{ datos.ventasTotales | number:'1.2-2' }}</span>
+        </div>
+        <div class="resumen-item pedidos">
+          <span class="resumen-label">Pedidos pagados</span>
+          <span class="resumen-valor">{{ datos.pedidosPagados }}</span>
+        </div>
+      </div>
+
+      @if (datos.serie.length > 0) {
+        <div class="grafico-wrapper">
+          <canvas #graficoGanancias></canvas>
+        </div>
+
+        <div class="table-responsive table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Periodo</th>
+                <th class="num">Ventas</th>
+                <th class="num">Comisión (10%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of datos.serie; track s.etiqueta) {
+                <tr>
+                  <td><strong>{{ s.etiqueta }}</strong></td>
+                  <td class="num">S/ {{ s.ventas | number:'1.2-2' }}</td>
+                  <td class="num resaltado-verde">S/ {{ s.comision | number:'1.2-2' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="estado-vacio">
+          <i class="bi bi-inbox d-block" style="font-size: 2.5rem;"></i>
+          <p>Todavía no hay pedidos pagados para mostrar ganancias.</p>
+        </div>
+      }
+    }
+  </div>
+</div>

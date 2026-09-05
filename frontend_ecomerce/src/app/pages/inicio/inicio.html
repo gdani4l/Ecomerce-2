@@ -1,0 +1,61 @@
+<app-navbar></app-navbar>
+
+<div class="inicio-layout">
+  <aside class="sidebar-filtros">
+    <h3><i class="bi bi-funnel-fill text-primary"></i>Filtros</h3>
+
+    <div class="filtro-grupo">
+      <label>Categoría</label>
+      <select [(ngModel)]="categoriaSeleccionada" (change)="aplicarFiltros()">
+        <option value="">Todas las categorías</option>
+        @for (cat of categorias; track cat.idCategoria) {
+        <option [value]="cat.idCategoria">{{ cat.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filtro-grupo">
+      <label>Precio Máximo: <span class="precio-rango">S/ {{ precioMaximo }}</span></label>
+      <input type="range" min="10" max="5000" step="50" [(ngModel)]="precioMaximo" (input)="aplicarFiltros()">
+    </div>
+
+    <button class="btn-limpiar" (click)="limpiarFiltros()">
+      <i class="bi bi-trash3-fill"></i>Limpiar Filtros
+    </button>
+  </aside>
+
+  <main class="galeria-productos">
+    @if (cargando) {
+    <div class="grid-productos">
+      @for (s of skeletons; track $index) {
+      <div class="card-skeleton">
+        <div class="skeleton sk-img"></div>
+        <div class="sk-cuerpo">
+          <div class="skeleton sk-linea larga"></div>
+          <div class="skeleton sk-linea corta"></div>
+          <div class="skeleton sk-precio"></div>
+          <div class="skeleton sk-boton"></div>
+        </div>
+      </div>
+      }
+    </div>
+    } @else if (productos.length > 0) {
+    <div class="grid-productos">
+      @for (prod of productos; track prod.idProducto) {
+        <app-producto-card [producto]="prod"></app-producto-card>
+      }
+    </div>
+    } @else {
+    <app-empty-state
+      icono="bi-search-heart"
+      titulo="No se encontraron productos"
+      mensaje="Prueba ajustando los filtros o limpiándolos para ver todo el catálogo."
+      textoBoton="Limpiar filtros"
+      iconoBoton="bi-trash3-fill"
+      (accion)="limpiarFiltros()">
+    </app-empty-state>
+    }
+  </main>
+</div>
+
+<app-alert></app-alert>

@@ -1,0 +1,75 @@
+<div class="admin-container">
+  <div class="admin-card">
+    <h2><i class="bi bi-people-fill me-2"></i>Gestión de Usuarios</h2>
+    <p class="subtitle">Activa o inactiva las cuentas de los usuarios de la tienda.</p>
+
+    @if (mensaje) {
+      <div class="banner" [class.banner-exito]="tipoMensaje === 'exito'" [class.banner-error]="tipoMensaje === 'error'">
+        {{ mensaje }}
+      </div>
+    }
+
+    <div class="barra-busqueda">
+      <i class="bi bi-search"></i>
+      <input type="text" [(ngModel)]="filtro" placeholder="Buscar por nombre o correo...">
+    </div>
+
+    @if (cargando) {
+      <div class="estado-vacio">
+        <div class="spinner"></div>
+        <p>Cargando usuarios...</p>
+      </div>
+    } @else {
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th class="acciones-col">Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of usuariosFiltrados; track u.idUsuario) {
+              <tr>
+                <td>{{ u.idUsuario }}</td>
+                <td><strong>{{ u.nombreCompleto }}</strong></td>
+                <td>{{ u.correo }}</td>
+                <td>
+                  @if (u.esVendedor) {
+                    <span class="badge badge-vendedor">Vendedor</span>
+                  } @else {
+                    <span class="badge badge-comprador">Comprador</span>
+                  }
+                </td>
+                <td>
+                  <span class="estado-pill" [class.activo]="u.estado === 'ACTIVO'" [class.inactivo]="u.estado === 'INACTIVO'">
+                    <i class="bi" [class.bi-check-circle-fill]="u.estado === 'ACTIVO'" [class.bi-x-circle-fill]="u.estado === 'INACTIVO'"></i>
+                    {{ u.estado }}
+                  </span>
+                </td>
+                <td class="acciones-col">
+                  <button
+                    class="btn-toggle"
+                    [class.btn-inactivar]="u.estado === 'ACTIVO'"
+                    [class.btn-activar]="u.estado === 'INACTIVO'"
+                    (click)="cambiarEstado(u)">
+                    {{ u.estado === 'ACTIVO' ? 'Inactivar' : 'Activar' }}
+                  </button>
+                </td>
+              </tr>
+            }
+            @if (usuariosFiltrados.length === 0) {
+              <tr>
+                <td colspan="6" class="sin-datos">No se encontraron usuarios.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="admin-container">
+  <div class="admin-card">
+    <h2><i class="bi bi-receipt-cutoff"></i>Mis Comprobantes de Venta</h2>
+    <p class="subtitle">Comprobantes de los productos de tu tienda que se vendieron. Descarga el PDF de cada uno.</p>
+
+    <div class="barra-busqueda">
+      <i class="bi bi-search"></i>
+      <input type="text" [(ngModel)]="filtro" placeholder="Buscar por serie o N° de pedido...">
+    </div>
+
+    @if (cargando) {
+      <div class="estado-vacio">
+        <div class="spinner"></div>
+        <p>Cargando comprobantes...</p>
+      </div>
+    } @else {
+      <div class="table-responsive table-scroll">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Serie - Correlativo</th>
+              <th>Pedido</th>
+              <th>Cliente</th>
+              <th>Fecha</th>
+              <th class="num">Total</th>
+              <th class="acciones-col">Comprobante</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (b of boletasFiltradas; track b.idBoleta) {
+              <tr>
+                <td><strong>{{ b.serieCorrelativo }}</strong></td>
+                <td>#{{ b.idPedido }}</td>
+                <td>{{ b.nombreDestinatario }}</td>
+                <td>{{ b.fechaEmision | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td class="num">S/ {{ b.total | number:'1.2-2' }}</td>
+                <td class="acciones-col">
+                  <button class="btn-descargar" (click)="descargar(b)" [disabled]="descargando === b.idBoleta">
+                    @if (descargando === b.idBoleta) {
+                      <i class="bi bi-arrow-clockwise spin-icon"></i>
+                    } @else {
+                      <i class="bi bi-file-earmark-pdf-fill"></i>PDF
+                    }
+                  </button>
+                </td>
+              </tr>
+            }
+            @if (boletasFiltradas.length === 0) {
+              <tr><td colspan="6" class="sin-datos">Todavía no tienes comprobantes de venta.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

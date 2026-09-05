@@ -1,0 +1,120 @@
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  width: 320px;
+  border-radius: var(--radio-sm);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  animation: toastIn 0.32s cubic-bezier(0.21, 1.02, 0.73, 1);
+}
+
+.toast-item.saliendo {
+  animation: toastOut 0.3s ease forwards;
+}
+
+.toast-cuerpo {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toast-content-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.toast-exito {
+  background-color: var(--color-exito);
+  border-left: 5px solid #146c43;
+}
+
+.toast-alerta {
+  background-color: var(--color-alerta);
+  color: #212529;
+  border-left: 5px solid #d39e00;
+}
+
+.toast-error {
+  background-color: var(--color-peligro);
+  border-left: 5px solid #bd2130;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 0 0 8px;
+  opacity: 0.7;
+  transition: opacity var(--transicion);
+}
+
+.toast-close:hover {
+  opacity: 1;
+}
+
+.toast-progreso {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.toast-alerta .toast-progreso {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.toast-progreso-barra {
+  height: 100%;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  transform-origin: left;
+  animation-name: progresoBarra;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.toast-alerta .toast-progreso-barra {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+@keyframes toastIn {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toastOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes progresoBarra {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}

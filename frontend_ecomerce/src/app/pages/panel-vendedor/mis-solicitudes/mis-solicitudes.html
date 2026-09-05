@@ -1,0 +1,63 @@
+<div class="admin-container">
+  <div class="admin-card">
+    <h2><i class="bi bi-list-check"></i>Mis Solicitudes de Venta</h2>
+    <p class="subtitle">Historial de productos que enviaste a evaluación y su estado actual.</p>
+
+    <div class="filtros-fila">
+      <div class="barra-busqueda">
+        <i class="bi bi-search"></i>
+        <input type="text" [(ngModel)]="filtro" placeholder="Buscar por nombre de producto...">
+      </div>
+      <select class="select-estado" [(ngModel)]="filtroEstado">
+        <option value="TODOS">Todos los estados</option>
+        <option value="PENDIENTE">Pendientes</option>
+        <option value="APROBADO">Aprobados</option>
+        <option value="RECHAZADO">Rechazados</option>
+      </select>
+    </div>
+
+    @if (cargando) {
+      <div class="estado-vacio">
+        <div class="spinner"></div>
+        <p>Cargando tus solicitudes...</p>
+      </div>
+    } @else {
+      <div class="table-responsive table-scroll">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Descripción</th>
+              <th class="num">Precio</th>
+              <th class="num">Stock</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of solicitudesFiltradas; track s.idSolicitud) {
+              <tr>
+                <td><strong>{{ s.nombre }}</strong></td>
+                <td class="desc-col">{{ s.descripcion }}</td>
+                <td class="num">S/ {{ s.precio | number:'1.2-2' }}</td>
+                <td class="num">{{ s.stock }}</td>
+                <td>
+                  <span class="badge-status"
+                        [class.pendiente]="s.estado === 'PENDIENTE'"
+                        [class.aprobado]="s.estado === 'APROBADO'"
+                        [class.rechazado]="s.estado === 'RECHAZADO'">
+                    {{ s.estado }}
+                  </span>
+                </td>
+              </tr>
+            }
+            @if (solicitudesFiltradas.length === 0) {
+              <tr>
+                <td colspan="5" class="sin-datos">No tienes solicitudes que coincidan.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

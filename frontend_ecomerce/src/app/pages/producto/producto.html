@@ -1,0 +1,122 @@
+<app-navbar></app-navbar>
+
+@if (cargando) {
+<div class="producto-contenedor">
+  <div class="breadcrumbs-skeleton skeleton"></div>
+  <div class="producto-grid">
+    <div class="producto-galeria">
+      <div class="skeleton imagen-skeleton"></div>
+    </div>
+    <div class="producto-info">
+      <div class="skeleton linea-skeleton corta"></div>
+      <div class="skeleton linea-skeleton larga"></div>
+      <div class="skeleton linea-skeleton media"></div>
+      <div class="skeleton bloque-skeleton"></div>
+      <div class="skeleton boton-skeleton"></div>
+    </div>
+  </div>
+</div>
+} @else if (producto) {
+<div class="producto-contenedor">
+  <nav class="breadcrumbs">
+    <a (click)="irAInicio()">Inicio</a>
+    <i class="bi bi-chevron-right"></i>
+    <span class="bc-categoria">{{ producto.nombreCategoria }}</span>
+    <i class="bi bi-chevron-right"></i>
+    <span class="bc-actual">{{ producto.nombre }}</span>
+  </nav>
+
+  <div class="producto-grid">
+    <div class="producto-galeria">
+      <div class="imagen-principal">
+        <img [src]="imagenSeleccionada || 'assets/placeholder.png'" [alt]="producto.nombre">
+      </div>
+      @if (producto.imagenes && producto.imagenes.length > 1) {
+      <div class="miniaturas">
+        @for (img of producto.imagenes; track img) {
+        <img [src]="img" (click)="seleccionarImagen(img)" [class.activa]="img === imagenSeleccionada">
+        }
+      </div>
+      }
+    </div>
+
+    <div class="producto-info">
+      <span class="categoria">{{ producto.nombreCategoria }}</span>
+      <h1 class="titulo">{{ producto.nombre }}</h1>
+
+      <div class="vendedor-info">
+        <span class="tienda"><i class="bi bi-shop"></i> {{ producto.nombreTienda }}</span>
+        <span class="reputacion">
+          <i class="bi bi-star-fill text-warning"></i> {{ producto.reputacionTienda | number:'1.1-1' }}
+        </span>
+      </div>
+
+      <div class="precio">S/ {{ producto.precio | number:'1.2-2' }}</div>
+
+      <p class="descripcion">{{ producto.descripcion }}</p>
+
+      <div class="stock-badge"
+           [ngClass]="{
+             'disponible': producto.stock > 5,
+             'bajo': producto.stock > 0 && producto.stock <= 5,
+             'agotado': producto.stock === 0
+           }">
+        @if (producto.stock === 0) {
+          Agotado
+        } @else if (producto.stock <= 5) {
+          ¡Solo quedan {{ producto.stock }} unidades!
+        } @else {
+          Stock Disponible: {{ producto.stock }}
+        }
+      </div>
+
+      @if (producto.stock > 0) {
+      <div class="acciones">
+        <button class="btn-agregar" (click)="agregarAlCarrito()">
+          <i class="bi bi-cart-plus"></i> Añadir al carrito
+        </button>
+      </div>
+      }
+    </div>
+  </div>
+
+  @if (relacionados.length > 0) {
+  <section class="seccion-relacionados">
+    <h2 class="titulo-seccion">También te puede interesar</h2>
+    <div class="relacionados-grid">
+      @for (p of relacionados; track p.idProducto) {
+      <div class="rel-card">
+        <div class="rel-img" (click)="irAProducto(p.idProducto)">
+          <img [src]="obtenerImagenRelacionado(p)" [alt]="p.nombre" (error)="manejarErrorImagen($event)">
+          @if (p.stock > 0 && p.stock <= 5) {
+            <span class="rel-badge-stock">¡Quedan {{ p.stock }}!</span>
+          }
+        </div>
+        <div class="rel-info">
+          <h4 class="rel-nombre" (click)="irAProducto(p.idProducto)">{{ p.nombre }}</h4>
+          <span class="rel-precio">S/ {{ p.precio | number:'1.2-2' }}</span>
+          <button class="rel-btn" (click)="agregarRelacionado(p)">
+            <i class="bi bi-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+  </section>
+  }
+</div>
+
+@if (mostrarAlerta) {
+<div class="alerta-overlay">
+  <div class="alerta-modal">
+    <i class="bi bi-person-lock alerta-icono"></i>
+    <h3>¡Inicia sesión para comprar!</h3>
+    <p>Necesitas una cuenta para poder añadir este y otros productos increíbles a tu carrito.</p>
+    <div class="alerta-botones">
+      <button class="btn-cancelar" (click)="mostrarAlerta = false">Seguir mirando</button>
+      <button class="btn-login" (click)="irALogin()">Iniciar Sesión</button>
+    </div>
+  </div>
+</div>
+}
+}

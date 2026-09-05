@@ -1,0 +1,88 @@
+:root {
+  --color-primario: #0d6efd;
+  --color-primario-hover: #0b5ed7;
+  --color-primario-suave: #e7f0ff;
+
+  --color-exito: #198754;
+  --color-exito-suave: #d1e7dd;
+  --color-exito-texto: #0f5132;
+
+  --color-peligro: #dc3545;
+  --color-peligro-suave: #f8d7da;
+  --color-peligro-texto: #842029;
+
+  --color-alerta: #ffc107;
+  --color-alerta-suave: #fff3cd;
+  --color-alerta-texto: #664d03;
+
+  --color-naranja: #fd7e14;
+
+  --texto-principal: #212529;
+  --texto-secundario: #495057;
+  --texto-tenue: #6c757d;
+  --texto-placeholder: #adb5bd;
+
+  --fondo-app: #f4f6f9;
+  --fondo-panel: #f8f9fa;
+  --superficie: #ffffff;
+
+  --borde: #dee2e6;
+  --borde-suave: #f1f3f5;
+
+  --radio-sm: 8px;
+  --radio-md: 12px;
+  --radio-lg: 16px;
+
+  --sombra-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --sombra-md: 0 4px 15px rgba(0, 0, 0, 0.05);
+  --sombra-lg: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+  --transicion: 0.18s ease;
+
+  --altura-navbar: 70px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  overflow-y: scroll;
+}
+
+body {
+  background-color: var(--fondo-app);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--texto-principal);
+}
+
+.bi {
+  margin-right: 0.45rem;
+}
+
+.bi:last-child {
+  margin-right: 0;
+}
+
+button .bi,
+a .bi {
+  vertical-align: -0.05em;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eceef1 25%, #f5f6f8 50%, #eceef1 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.4s ease-in-out infinite;
+  border-radius: var(--radio-sm);
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}

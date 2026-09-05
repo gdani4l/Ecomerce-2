@@ -1,0 +1,91 @@
+<app-navbar></app-navbar>
+
+<div class="compras-wrapper">
+  <div class="compras-card">
+    <div class="compras-header">
+      <div>
+        <h2><i class="bi bi-bag-check-fill"></i>Mis Compras</h2>
+        <p class="subtitle">Pedidos pagados con su detalle. Descarga la boleta de cada uno.</p>
+      </div>
+    </div>
+
+    @if (cargando) {
+      <div class="estado-vacio">
+        <div class="spinner"></div>
+        <p>Cargando tus compras...</p>
+      </div>
+    } @else if (compras.length === 0) {
+      <app-empty-state
+        icono="bi-bag-x"
+        titulo="Aún no tienes compras pagadas"
+        mensaje="Cuando completes un pedido aparecerá aquí."
+        textoBoton="Ir a la tienda"
+        iconoBoton="bi-shop"
+        (accion)="irAInicio()">
+      </app-empty-state>
+    } @else {
+      <div class="resumen-cards">
+        <div class="resumen-item total">
+          <span class="resumen-label">Total gastado</span>
+          <span class="resumen-valor">S/ {{ totalGastado | number:'1.2-2' }}</span>
+        </div>
+        <div class="resumen-item pedidos">
+          <span class="resumen-label">Pedidos pagados</span>
+          <span class="resumen-valor">{{ compras.length }}</span>
+        </div>
+      </div>
+
+      <div class="lista-compras">
+        @for (compra of compras; track compra.idPedido) {
+          <div class="compra-item">
+            <div class="compra-cabecera" (click)="toggleDetalle(compra.idPedido)">
+              <div class="compra-info-principal">
+                <span class="pedido-id">Pedido #{{ compra.idPedido }}</span>
+                <span class="pedido-fecha">{{ compra.fechaPedido | date:'dd MMM yyyy, HH:mm' }}</span>
+              </div>
+              <div class="compra-info-derecha">
+                <span class="badge-estado pagado">Pagado</span>
+                <span class="compra-total">S/ {{ compra.total | number:'1.2-2' }}</span>
+                <button class="btn-boleta"
+                        (click)="descargarBoleta(compra.idPedido, $event)"
+                        [disabled]="descargando === compra.idPedido"
+                        title="Descargar boleta">
+                  @if (descargando === compra.idPedido) {
+                    <i class="bi bi-arrow-clockwise spin-icon"></i>
+                  } @else {
+                    <i class="bi bi-file-earmark-pdf-fill"></i>Boleta
+                  }
+                </button>
+                <i class="bi" [class.bi-chevron-down]="!expandido[compra.idPedido]" [class.bi-chevron-up]="expandido[compra.idPedido]"></i>
+              </div>
+            </div>
+
+            @if (expandido[compra.idPedido]) {
+              <div class="compra-detalle">
+                <div class="items-lista">
+                  @for (item of compra.items; track item.idProducto) {
+                    <div class="item-row">
+                      <img [src]="item.urlImagen || 'images/tienda/logo.png'" [alt]="item.nombreProducto" (error)="manejarErrorImagen($event)">
+                      <div class="item-info">
+                        <span class="item-nombre">{{ item.nombreProducto }}</span>
+                        <span class="item-cantidad">Cantidad: {{ item.cantidad }} × S/ {{ item.precioUnitario | number:'1.2-2' }}</span>
+                      </div>
+                      <span class="item-subtotal">S/ {{ item.subtotal | number:'1.2-2' }}</span>
+                    </div>
+                  }
+                </div>
+
+                <div class="detalle-totales">
+                  <div class="fila-total"><span>Subtotal:</span><span>S/ {{ compra.subtotal | number:'1.2-2' }}</span></div>
+                  <div class="fila-total"><span>IGV (18%):</span><span>S/ {{ compra.igv | number:'1.2-2' }}</span></div>
+                  <div class="fila-total"><span>Método de pago:</span><span>{{ compra.metodoPago }}</span></div>
+                  <div class="fila-total grande"><span>Total:</span><span>S/ {{ compra.total | number:'1.2-2' }}</span></div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

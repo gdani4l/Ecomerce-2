@@ -1,0 +1,174 @@
+.contenedor-registro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  background-color: #f4f6f9;
+  padding: 40px 20px;
+}
+
+.tarjeta-registro {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 500px;
+}
+
+h2 {
+  margin: 0 0 8px 0;
+  color: #111111;
+  font-size: 24px;
+}
+
+.subtitulo {
+  margin: 0 0 24px 0;
+  color: #666666;
+  font-size: 14px;
+}
+
+.grupo-control {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+}
+
+input, select {
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  outline: none;
+  background-color: #ffffff;
+}
+
+input:focus, select:focus {
+  border-color: #0d6efd;
+}
+
+.error-validacion {
+  color: #dc3545;
+  font-size: 12px;
+}
+
+.alerta {
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.alerta-error {
+  background-color: #f8d7da;
+  color: #842029;
+  border: 1px solid #f5c2c7;
+}
+
+.alerta-exito {
+  background-color: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #badbcc;
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-cancelar {
+  background-color: #e4e6eb;
+  color: #050505;
+}
+
+.btn-guardar {
+  background-color: #0d6efd;
+  color: #ffffff;
+}
+
+.btn-guardar:disabled {
+  background-color: #9cbefb;
+  cursor: not-allowed;
+}
+.campo-con-boton {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.campo-con-boton input {
+  flex: 1;
+}
+
+.btn-buscar-ruc {
+  background: #0d6efd;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 18px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  height: 42px;
+  transition: background 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-buscar-ruc:hover:not(:disabled) {
+  background: #0b5ed7;
+}
+
+.btn-buscar-ruc:disabled {
+  background: #adb5bd;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.btn-buscar-ruc .bi {
+  margin-right: 0.45rem;
+}
+
+.info-ruc {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #198754;
+  font-weight: 500;
+}
+
+.campo-bloqueado {
+  background: #f1f3f5 !important;
+  color: #6c757d !important;
+  cursor: not-allowed;
+}
+
+.spin-icon {
+  animation: spin 0.9s linear infinite;
+  display: inline-block;
+  margin-right: 0.45rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

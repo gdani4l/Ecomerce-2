@@ -1,0 +1,119 @@
+<app-navbar></app-navbar>
+
+<div class="contenedor-registro">
+  <div class="tarjeta-registro">
+    <h2>Regístrate como Vendedor</h2>
+    <p class="subtitulo">Completa los datos comerciales para abrir tu tienda.</p>
+
+    <form [formGroup]="formRegistro" (ngSubmit)="registrar()">
+
+      <div class="grupo-control">
+        <label>Tipo de Documento *</label>
+        <select formControlName="tipoDocumento">
+          <option value="DNI">DNI</option>
+          <option value="RUC">RUC</option>
+        </select>
+      </div>
+
+      <div class="grupo-control">
+        <label>Número de Documento *</label>
+        <div class="campo-con-boton">
+          <input type="text" formControlName="numeroDocumento"
+                 [placeholder]="esRuc() ? 'Ingresa los 11 dígitos del RUC' : 'Ingresa tu DNI (8 dígitos)'">
+          <button type="button" class="btn-buscar-ruc"
+                  (click)="buscarRuc()"
+                  [disabled]="!esRuc() || buscandoRuc">
+            @if (buscandoRuc) {
+              <i class="bi bi-arrow-clockwise spin-icon"></i>Buscando...
+            } @else {
+              <i class="bi bi-search"></i>Buscar
+            }
+          </button>
+        </div>
+        @if (formRegistro.get('numeroDocumento')?.touched && formRegistro.get('numeroDocumento')?.invalid) {
+          <span class="error-validacion">El formato del número de documento no es válido</span>
+        }
+        @if (mensajeRuc) {
+          <span class="info-ruc">{{ mensajeRuc }}</span>
+        }
+      </div>
+
+      <div class="grupo-control">
+        <label>Nombre de tu Tienda *</label>
+        <input type="text" formControlName="nombreTienda"
+               [readonly]="esRuc()"
+               [placeholder]="esRuc() ? 'Se autocompletará al buscar tu RUC' : 'Ej. Mi Tienda Tecnológica'"
+               [class.campo-bloqueado]="esRuc()">
+        @if (formRegistro.get('nombreTienda')?.touched && formRegistro.get('nombreTienda')?.invalid) {
+          <span class="error-validacion">
+            @if (esRuc()) {
+              Debes buscar primero un RUC válido para llenar este campo
+            } @else {
+              El nombre de la tienda es requerido
+            }
+          </span>
+        }
+      </div>
+
+      <div class="grupo-control">
+        <label>Departamento *</label>
+        <select formControlName="departamento">
+          <option value="" disabled>Selecciona un departamento</option>
+          @for (d of departamentos; track d.code) {
+            <option [value]="d.name">{{ d.name }}</option>
+          }
+        </select>
+        @if (formRegistro.get('departamento')?.touched && formRegistro.get('departamento')?.invalid) {
+          <span class="error-validacion">El departamento es requerido</span>
+        }
+      </div>
+
+      <div class="grupo-control">
+        <label>Provincia *</label>
+        <select formControlName="provincia">
+          <option value="" disabled>
+            {{ provincias.length === 0 ? 'Primero selecciona un departamento' : 'Selecciona una provincia' }}
+          </option>
+          @for (p of provincias; track p.code) {
+            <option [value]="p.name">{{ p.name }}</option>
+          }
+        </select>
+        @if (formRegistro.get('provincia')?.touched && formRegistro.get('provincia')?.invalid) {
+          <span class="error-validacion">La provincia es requerida</span>
+        }
+      </div>
+
+      <div class="grupo-control">
+        <label>Distrito *</label>
+        <select formControlName="distrito">
+          <option value="" disabled>
+            {{ distritos.length === 0 ? 'Primero selecciona una provincia' : 'Selecciona un distrito' }}
+          </option>
+          @for (di of distritos; track di.code) {
+            <option [value]="di.name">{{ di.name }}</option>
+          }
+        </select>
+        @if (formRegistro.get('distrito')?.touched && formRegistro.get('distrito')?.invalid) {
+          <span class="error-validacion">El distrito es requerido</span>
+        }
+      </div>
+
+      @if (mensajeError) {
+        <div class="alerta alerta-error">{{ mensajeError }}</div>
+      }
+      @if (mensajeExito) {
+        <div class="alerta alerta-exito">{{ mensajeExito }}</div>
+      }
+
+      <div class="acciones-formulario">
+        <button type="button" class="btn btn-cancelar" (click)="cancelar()">
+          <i class="bi bi-x-circle"></i>Cancelar
+        </button>
+        <button type="submit" class="btn btn-guardar" [disabled]="formRegistro.invalid">
+          <i class="bi bi-check-circle"></i>Completar Registro
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="toast-container">
+  @for (alerta of alertas; track alerta.id) {
+    <div class="toast-item"
+         [class.saliendo]="alerta.saliendo"
+         [ngClass]="{
+           'toast-error': alerta.tipo === 'error',
+           'toast-alerta': alerta.tipo === 'alerta',
+           'toast-exito': alerta.tipo === 'exito'
+         }">
+      <div class="toast-cuerpo">
+        <div class="toast-content-wrapper">
+          <i class="bi"
+             [ngClass]="{
+               'bi-exclamation-octagon-fill': alerta.tipo === 'error',
+               'bi-exclamation-triangle-fill': alerta.tipo === 'alerta',
+               'bi-check-circle-fill': alerta.tipo === 'exito'
+             }"></i>
+          <span>{{ alerta.mensaje }}</span>
+        </div>
+        <button class="toast-close" (click)="cerrar(alerta.id)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="toast-progreso">
+        <div class="toast-progreso-barra"
+             [style.animation-duration.ms]="alerta.duracion"></div>
+      </div>
+    </div>
+  }
+</div>

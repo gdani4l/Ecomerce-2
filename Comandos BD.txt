@@ -1,0 +1,8 @@
+//Conectarse a la base de datos por consola
+docker exec -it mysql_container2 mysql -u root -proot_password db_ecomerce
+
+//Backup
+docker exec -i mysql_container2 mysqldump -u root -proot_password db_ecomerce > backup.sql
+
+//Restaurar BD
+docker exec -i ecomerce_mysql2 mysql -u root -proot db_ecomerce < backup.sql

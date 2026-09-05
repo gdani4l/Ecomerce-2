@@ -1,0 +1,175 @@
+<app-navbar></app-navbar>
+
+<div class="perfil-wrapper">
+  @if (cargando) {
+    <div class="estado-vacio">
+      <div class="spinner"></div>
+      <p>Cargando los datos de tu cuenta...</p>
+    </div>
+  } @else if (errorMensaje) {
+    <div class="estado-vacio">
+      <i class="bi bi-exclamation-octagon-fill" style="font-size: 2.5rem; color: var(--color-peligro);"></i>
+      <p>{{ errorMensaje }}</p>
+    </div>
+  } @else if (perfil) {
+    <div class="perfil-grid">
+
+      <aside class="perfil-sidebar">
+        <div class="avatar-circulo">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <h3 class="perfil-nombre">{{ perfil.primerNombre }} {{ perfil.apellidoPaterno }}</h3>
+        <span class="perfil-correo">{{ perfil.correo }}</span>
+
+        @if (perfil.esAdmin) {
+          <span class="role-badge admin"><i class="bi bi-shield-lock-fill"></i>Administrador</span>
+        } @else if (perfil.esVendedor) {
+          <span class="role-badge vendedor"><i class="bi bi-shop"></i>Vendedor</span>
+        } @else {
+          <span class="role-badge comprador"><i class="bi bi-bag-heart-fill"></i>Comprador</span>
+        }
+
+        <div class="perfil-quick">
+          <div class="quick-item">
+            <i class="bi bi-telephone-fill"></i>
+            <span>{{ perfil.telefono || 'Sin teléfono' }}</span>
+          </div>
+          <div class="quick-item">
+            <i class="bi bi-calendar-check-fill"></i>
+            <span>Miembro desde {{ perfil.fechaRegistro | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="perfil-main">
+        @if (mensajeGuardado) {
+          <div class="banner-exito">
+            <i class="bi bi-check-circle-fill"></i>Información actualizada correctamente.
+          </div>
+        }
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icono primario"><i class="bi bi-box-seam-fill"></i></div>
+            <div class="stat-data">
+              <h4>{{ perfil.cantidadPedidos }}</h4>
+              <p>Pedidos Realizados</p>
+            </div>
+          </div>
+
+          @if (perfil.esVendedor) {
+            <div class="stat-card">
+              <div class="stat-icono exito"><i class="bi bi-tags-fill"></i></div>
+              <div class="stat-data">
+                <h4>{{ perfil.cantidadProductosPublicados }}</h4>
+                <p>Productos en Tienda</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icono alerta"><i class="bi bi-send-check-fill"></i></div>
+              <div class="stat-data">
+                <h4>{{ perfil.cantidadSolicitudesEnviadas }}</h4>
+                <p>Solicitudes Enviadas</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <section class="form-section">
+          <h3><i class="bi bi-pencil-square"></i>Editar Información Personal</h3>
+          <form (ngSubmit)="guardarCambios()" class="perfil-form">
+            <div class="form-grid-2">
+              <div class="form-cell">
+                <label>Primer Nombre</label>
+                <input type="text" [(ngModel)]="perfil.primerNombre" name="primerNombre" required>
+              </div>
+              <div class="form-cell">
+                <label>Segundo Nombre</label>
+                <input type="text" [(ngModel)]="perfil.segundoNombre" name="segundoNombre">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-cell">
+                <label>Apellido Paterno</label>
+                <input type="text" [(ngModel)]="perfil.apellidoPaterno" name="apellidoPaterno" required>
+              </div>
+              <div class="form-cell">
+                <label>Apellido Materno</label>
+                <input type="text" [(ngModel)]="perfil.apellidoMaterno" name="apellidoMaterno" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-cell">
+                <label>Correo Electrónico</label>
+                <input type="email" [(ngModel)]="perfil.correo" name="correo" required>
+              </div>
+              <div class="form-cell">
+                <label>Teléfono</label>
+                <input type="text" [(ngModel)]="perfil.telefono" name="telefono">
+              </div>
+            </div>
+
+            <h4 class="sub-titulo">Documentación de Identidad (Opcional)</h4>
+            <div class="form-grid-2">
+              <div class="form-cell">
+                <label>Tipo de Documento</label>
+                <select [(ngModel)]="perfil.tipoDocumento" name="tipoDocumento">
+                  <option value="DNI">DNI</option>
+                  <option value="RUC">RUC</option>
+                </select>
+              </div>
+              <div class="form-cell">
+                <label>Número de Documento</label>
+                <input type="text" [(ngModel)]="perfil.numeroDocumento" name="numeroDocumento" placeholder="Ingresa tu identificación">
+              </div>
+            </div>
+
+            <h4 class="sub-titulo">Ubicación de Despacho y Operaciones</h4>
+            <div class="form-grid-3">
+              <div class="form-cell">
+                <label>Departamento</label>
+                <select [(ngModel)]="perfil.departamento" name="departamento" (change)="onDepartamentoChange()">
+                  <option value="" disabled>Selecciona un departamento</option>
+                  @for (d of departamentos; track d.code) {
+                    <option [value]="d.name">{{ d.name }}</option>
+                  }
+                </select>
+              </div>
+              <div class="form-cell">
+                <label>Provincia</label>
+                <select [(ngModel)]="perfil.provincia" name="provincia" (change)="onProvinciaChange()" [disabled]="provincias.length === 0">
+                  <option value="" disabled>
+                    {{ provincias.length === 0 ? 'Primero selecciona un departamento' : 'Selecciona una provincia' }}
+                  </option>
+                  @for (p of provincias; track p.code) {
+                    <option [value]="p.name">{{ p.name }}</option>
+                  }
+                </select>
+              </div>
+              <div class="form-cell">
+                <label>Distrito</label>
+                <select [(ngModel)]="perfil.distrito" name="distrito" [disabled]="distritos.length === 0">
+                  <option value="" disabled>
+                    {{ distritos.length === 0 ? 'Primero selecciona una provincia' : 'Selecciona un distrito' }}
+                  </option>
+                  @for (di of distritos; track di.code) {
+                    <option [value]="di.name">{{ di.name }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="form-acciones">
+              <button type="submit" class="btn-guardar">
+                <i class="bi bi-save-fill"></i>Guardar Modificaciones
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  }
+</div>

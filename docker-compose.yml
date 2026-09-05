@@ -1,0 +1,57 @@
+services:
+  db_ecommerce:
+    image: mysql:8.0
+    container_name: mysql_container2
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: db_ecomerce
+      MYSQL_USER: gdani4l
+      MYSQL_PASSWORD: mi_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./init-db:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend_ecomerce
+    container_name: ecomerce_backend
+    restart: always
+    depends_on:
+      db_ecommerce:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db_ecommerce:3306/db_ecomerce?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: gdani4l
+      SPRING_DATASOURCE_PASSWORD: mi_password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET}
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      APIPERU_TOKEN: ${APIPERU_TOKEN}
+      NIUBIZ_API_USER: ${NIUBIZ_API_USER}
+      NIUBIZ_API_PASSWORD: ${NIUBIZ_API_PASSWORD}
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend_ecomerce
+    container_name: ecomerce_frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  mysql_data:

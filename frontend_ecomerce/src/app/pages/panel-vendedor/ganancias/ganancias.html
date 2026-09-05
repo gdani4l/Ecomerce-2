@@ -1,0 +1,64 @@
+<div class="admin-container">
+  <div class="admin-card">
+    <h2><i class="bi bi-cash-coin"></i>Mis Ganancias</h2>
+    <p class="subtitle">Tu ganancia neta (90% de cada venta pagada), agrupada por periodo.</p>
+
+    <div class="periodo-tabs">
+      @for (p of periodos; track p.valor) {
+        <button class="periodo-btn" [class.activo]="periodo === p.valor" (click)="cambiarPeriodo(p.valor)">
+          {{ p.etiqueta }}
+        </button>
+      }
+    </div>
+
+    @if (cargando) {
+      <div class="estado-vacio">
+        <div class="spinner"></div>
+        <p>Calculando tus ganancias...</p>
+      </div>
+    } @else if (datos) {
+      <div class="resumen-cards">
+        <div class="resumen-item ganancia">
+          <span class="resumen-label">Tu ganancia total</span>
+          <span class="resumen-valor">S/ {{ datos.gananciaTotal | number:'1.2-2' }}</span>
+        </div>
+        <div class="resumen-item ventas">
+          <span class="resumen-label">Ventas brutas</span>
+          <span class="resumen-valor">S/ {{ datos.ventasTotales | number:'1.2-2' }}</span>
+        </div>
+      </div>
+
+      @if (datos.serie.length > 0) {
+        <div class="grafico-wrapper">
+          <canvas #graficoGanancias></canvas>
+        </div>
+
+        <div class="table-responsive table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Periodo</th>
+                <th class="num">Ventas</th>
+                <th class="num">Tu ganancia (90%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of datos.serie; track s.etiqueta) {
+                <tr>
+                  <td><strong>{{ s.etiqueta }}</strong></td>
+                  <td class="num">S/ {{ s.ventas | number:'1.2-2' }}</td>
+                  <td class="num resaltado-verde">S/ {{ s.ganancia | number:'1.2-2' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="estado-vacio">
+          <i class="bi bi-inbox d-block" style="font-size: 2.5rem;"></i>
+          <p>Todavía no tienes ganancias en este periodo.</p>
+        </div>
+      }
+    }
+  </div>
+</div>

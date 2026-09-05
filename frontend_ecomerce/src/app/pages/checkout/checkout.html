@@ -1,0 +1,168 @@
+<app-navbar></app-navbar>
+
+<div class="checkout-contenedor">
+  <div class="checkout-header">
+    <h1>Finalizar Compra</h1>
+    <p>Estás a un paso de completar tu pedido de forma segura.</p>
+  </div>
+
+  @if (cargando) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Preparando tu orden...</p>
+    </div>
+  }
+
+  @if (!cargando && datosCheckout && !pagoProcesando) {
+    <div class="checkout-grid">
+
+      <div class="resumen-card">
+        <h3>Resumen de tu Orden #{{ datosCheckout.idPedido }}</h3>
+        <div class="fila-resumen">
+          <span>Subtotal:</span>
+          <span>S/ {{ datosCheckout.subtotal | number:'1.2-2' }}</span>
+        </div>
+        <div class="fila-resumen impuestos">
+          <span>IGV (18%):</span>
+          <span>S/ {{ datosCheckout.igv | number:'1.2-2' }}</span>
+        </div>
+        <hr class="divisor">
+        <div class="fila-resumen total">
+          <span>Total a Pagar:</span>
+          <span>S/ {{ datosCheckout.total | number:'1.2-2' }}</span>
+        </div>
+
+        <div class="seguridad-badge">
+          <i class="bi bi-shield-lock-fill"></i>
+          <span>Pago 100% seguro y encriptado</span>
+        </div>
+      </div>
+
+      <div class="pago-card">
+        <h3>Método de Pago</h3>
+
+        <div class="metodos-tabs">
+          <button class="tab-btn" [class.activo]="metodoPago === 'TARJETA'" (click)="seleccionarMetodo('TARJETA')">
+            <i class="bi bi-credit-card-fill"></i> Tarjeta
+          </button>
+          <button class="tab-btn" [class.activo]="metodoPago === 'YAPE'" (click)="seleccionarMetodo('YAPE')">
+            <img src="https://www.yape.com.pe/assets/icons/yape-logo.svg" alt="Yape" class="yape-logo-tab" onerror="this.style.display='none'">
+            Yape
+          </button>
+        </div>
+
+        @if (metodoPago === 'TARJETA') {
+          <div class="formulario-pago">
+            <div class="campo-grupo">
+              <label>Número de tarjeta</label>
+              <div class="input-icono">
+                <input
+                  type="text"
+                  [(ngModel)]="numeroTarjeta"
+                  (input)="formatearNumeroTarjeta($event)"
+                  placeholder="0000 0000 0000 0000"
+                  maxlength="19"
+                  class="input-campo"
+                />
+                <i class="bi bi-credit-card icono-campo"></i>
+              </div>
+              <small class="hint">Prueba: <strong>4111 1111 1111 1111</strong> (aprueba) · <strong>4000 0000 0000 0002</strong> (rechaza)</small>
+            </div>
+
+            <div class="campo-grupo">
+              <label>Nombre del titular</label>
+              <input
+                type="text"
+                [(ngModel)]="nombreTarjeta"
+                placeholder="Como aparece en la tarjeta"
+                class="input-campo"
+              />
+            </div>
+
+            <div class="campos-fila">
+              <div class="campo-grupo">
+                <label>Vencimiento</label>
+                <input
+                  type="text"
+                  [(ngModel)]="vencimiento"
+                  (input)="formatearVencimiento($event)"
+                  placeholder="MM/AA"
+                  maxlength="5"
+                  class="input-campo"
+                />
+              </div>
+              <div class="campo-grupo">
+                <label>CVV</label>
+                <input
+                  type="password"
+                  [(ngModel)]="cvv"
+                  placeholder="•••"
+                  maxlength="4"
+                  class="input-campo"
+                />
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (metodoPago === 'YAPE') {
+          <div class="formulario-pago yape-form">
+            <div class="yape-instrucciones">
+              <div class="paso-yape">
+                <span class="numero-paso">1</span>
+                <span>Abre tu app Yape y ve a <strong>Cobrar con Yape</strong></span>
+              </div>
+              <div class="paso-yape">
+                <span class="numero-paso">2</span>
+                <span>Ingresa el monto <strong>S/ {{ datosCheckout.total | number:'1.2-2' }}</strong> y obtén tu código de aprobación</span>
+              </div>
+              <div class="paso-yape">
+                <span class="numero-paso">3</span>
+                <span>Ingresa los datos aquí abajo para confirmar</span>
+              </div>
+            </div>
+
+            <div class="campo-grupo">
+              <label>Número de teléfono Yape</label>
+              <div class="input-icono">
+                <input
+                  type="tel"
+                  [(ngModel)]="telefonoYape"
+                  placeholder="9XX XXX XXX"
+                  maxlength="9"
+                  class="input-campo"
+                />
+                <i class="bi bi-phone icono-campo"></i>
+              </div>
+            </div>
+
+            <div class="campo-grupo">
+              <label>Código de aprobación (6 dígitos)</label>
+              <input
+                type="text"
+                [(ngModel)]="codigoYape"
+                placeholder="000000"
+                maxlength="6"
+                class="input-campo input-codigo"
+              />
+            </div>
+          </div>
+        }
+
+        <button class="btn-pagar" (click)="procesarPago()">
+          <i class="bi bi-lock-fill"></i>
+          Pagar S/ {{ datosCheckout.total | number:'1.2-2' }}
+        </button>
+      </div>
+
+    </div>
+  }
+
+  @if (pagoProcesando) {
+    <div class="procesando-state">
+      <div class="spinner"></div>
+      <h2>Procesando tu pago...</h2>
+      <p>Por favor no cierres ni actualices esta ventana.</p>
+    </div>
+  }
+</div>

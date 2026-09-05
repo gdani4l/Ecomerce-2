@@ -1,0 +1,118 @@
+<nav class="navbar">
+  <div class="nav-left" (click)="router.navigate(['/inicio'])" style="cursor: pointer;">
+    <img src="https://res.cloudinary.com/dindulij3/image/upload/v1782185009/logo_qbanxo.png" alt="Logo Tienda" />
+    <span class="nav-brand">Tienda</span>
+  </div>
+  <div class="nav-center">
+    <div class="search-container">
+      <input type="text" class="search-input" (input)="onSearch($event)" (blur)="ocultarSugerenciasConRetraso()"
+        placeholder="Buscar productos...">
+      @if (mostrarSugerencias) {
+      <ul class="autocomplete-list">
+        @for (prod of sugerencias; track prod.idProducto) {
+        <li (click)="seleccionarSugerencia(prod)">
+          <div class="sugerencia-item">
+            <span class="sugerencia-nombre"><i class="bi bi-search me-2 text-muted"></i>{{ prod.nombre }}</span>
+            <span class="sugerencia-precio">S/ {{ prod.precio | number:'1.2-2' }}</span>
+          </div>
+        </li>
+        }
+      </ul>
+      }
+    </div>
+  </div>
+  <div class="nav-right">
+    @if (estaLogueado) {
+    <span class="user-welcome"><i class="bi bi-person-circle me-2"></i>Bienvenido, {{ usuarioNombre }}</span>
+    <div class="nav-actions">
+      @if (esAdmin) {
+      <div style="position: relative; display: inline-block;">
+        <button class="btn-nav btn-admin" (click)="irPanelControl()">
+          <i class="bi bi-speedometer2 me-2"></i>Panel de Control
+          @if (notificacionService.solicitudesPendientes() > 0) {
+          <span class="cart-badge-count">{{ notificacionService.solicitudesPendientes() }}</span>
+          }
+        </button>
+      </div>
+      }
+      <button class="btn-nav btn-vendedor" (click)="onAccionVendedor()">
+        <i class="bi me-2" [ngClass]="esVendedor ? 'bi-box-seam-fill' : 'bi-person-badge'"></i>
+        {{ esVendedor ? 'Vender' : 'Registrarse como Vendedor' }}
+      </button>
+      <button class="btn-nav" (click)="router.navigate(['/perfil'])">
+        <i class="bi bi-person me-2"></i>Mi Perfil
+      </button>
+      <button class="btn-nav" (click)="irAMisCompras()"><i class="bi bi-bag-check me-2"></i>Mis Compras</button>
+      <div style="position: relative; display: inline-block;">
+        <button class="btn-nav" (click)="toggleCarrito()">
+          <i class="bi bi-cart3 me-2"></i>Carrito
+          @if (carritoService.totalProductos() > 0) {
+          <span class="cart-badge-count">{{ carritoService.totalProductos() }}</span>
+          }
+        </button>
+        @if (desplegarCarrito) {
+        <div class="cart-floating-dropdown">
+          <div class="cart-dropdown-header">
+            <h5><i class="bi bi-bag-check-fill text-primary me-2"></i>Tu Canasta</h5>
+            <button class="btn-close-dropdown" (click)="toggleCarrito()"><i class="bi bi-x-lg"></i></button>
+          </div>
+          <div class="cart-dropdown-body">
+            @for (item of carritoService.items(); track item.idDetalleCarrito) {
+            <div class="cart-item-row">
+              <div class="cart-item-img-wrapper">
+                @if (item.producto.imagenes && item.producto.imagenes.length > 0) {
+                <img [src]="item.producto.imagenes[0].urlImagen" [alt]="item.producto.nombre">
+                } @else {
+                <div class="cart-placeholder-img"><i class="bi bi-image"></i></div>
+                }
+              </div>
+              <div class="cart-item-details">
+                <h6>{{ item.producto.nombre }}</h6>
+                <span class="cart-item-price">S/ {{ item.producto.precio | number:'1.2-2' }}</span>
+                <div class="cart-qty-selector">
+                  <button type="button"
+                    (click)="carritoService.actualizarCantidad(item.producto.idProducto, item.cantidad - 1)"><i
+                      class="bi bi-dash"></i></button>
+                  <span class="qty-number">{{ item.cantidad }}</span>
+                  <button type="button" [disabled]="item.cantidad >= item.producto.stock"
+                    (click)="carritoService.actualizarCantidad(item.producto.idProducto, item.cantidad + 1)"><i
+                      class="bi bi-plus"></i></button>
+                </div>
+              </div>
+              <button type="button" class="btn-delete-item" (click)="carritoService.eliminar(item.producto.idProducto)">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </div>
+            } @empty {
+            <div class="cart-empty-message">
+              <i class="bi bi-cart-x text-muted fs-2 d-block mb-2"></i>
+              <p>Tu carrito está vacío.</p>
+            </div>
+            }
+          </div>
+          @if (carritoService.items().length > 0) {
+          <div class="cart-dropdown-footer">
+            <button type="button" class="btn-checkout-action" style="cursor: pointer !important; pointer-events: auto !important;" (click)="toggleCarrito(); router.navigate(['/checkout'])">
+              <i class="bi bi-credit-card-2-front-fill me-2"></i>Proceder al Pago
+            </button>
+          </div>
+          }
+        </div>
+        }
+      </div>
+      <button class="btn-nav btn-logout" (click)="cerrarSesion()">
+        <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión
+      </button>
+    </div>
+    } @else {
+    <div class="nav-actions">
+      <button class="btn-nav btn-login" (click)="irALogin()">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+      </button>
+      <button class="btn-nav btn-register" (click)="irARegistro()">
+        <i class="bi bi-person-plus me-2"></i>Registrarse
+      </button>
+    </div>
+    }
+  </div>
+</nav>

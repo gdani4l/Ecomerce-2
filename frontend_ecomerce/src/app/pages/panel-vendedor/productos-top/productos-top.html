@@ -1,0 +1,60 @@
+<div class="admin-container">
+  <div class="admin-card">
+    <h2><i class="bi bi-trophy-fill"></i>Mis Productos Más Vendidos</h2>
+    <p class="subtitle">Ranking de tus productos por unidades vendidas (pedidos PAGADOS).</p>
+
+    <div class="filtros-fecha">
+      <div class="campo-fecha">
+        <label>Desde</label>
+        <input type="date" [(ngModel)]="desde">
+      </div>
+      <div class="campo-fecha">
+        <label>Hasta</label>
+        <input type="date" [(ngModel)]="hasta">
+      </div>
+      <button class="btn-aplicar" (click)="cargar()"><i class="bi bi-funnel-fill"></i>Aplicar</button>
+      <button class="btn-limpiar-fecha" (click)="limpiarFiltros()"><i class="bi bi-x-circle"></i>Limpiar</button>
+    </div>
+
+    @if (cargando) {
+      <div class="estado-vacio">
+        <div class="spinner"></div>
+        <p>Cargando ranking...</p>
+      </div>
+    } @else if (productos.length > 0) {
+      <div class="grafico-wrapper">
+        <canvas #graficoTop></canvas>
+      </div>
+
+      <div class="table-responsive table-scroll">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th class="rank-col">#</th>
+              <th>Producto</th>
+              <th class="num">Unidades</th>
+              <th class="num">Ingreso generado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of productos; track p.idProducto; let i = $index) {
+              <tr>
+                <td class="rank-col">
+                  <span class="medalla" [class.oro]="i === 0" [class.plata]="i === 1" [class.bronce]="i === 2">{{ i + 1 }}</span>
+                </td>
+                <td><strong>{{ p.nombre }}</strong></td>
+                <td class="num">{{ p.unidadesVendidas }}</td>
+                <td class="num resaltado-azul">S/ {{ p.ingresoTotal | number:'1.2-2' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="estado-vacio">
+        <i class="bi bi-inbox d-block" style="font-size: 2.5rem;"></i>
+        <p>No hay productos vendidos en este rango de fechas.</p>
+      </div>
+    }
+  </div>
+</div>

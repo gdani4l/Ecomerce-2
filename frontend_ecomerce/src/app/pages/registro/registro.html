@@ -1,0 +1,60 @@
+<div class="auth-wrapper">
+  <div class="auth-header-top">
+    <div class="auth-logo" routerLink="/inicio" style="cursor: pointer;">
+      <img src="https://res.cloudinary.com/dindulij3/image/upload/v1782185009/logo_qbanxo.png" alt="Logo Tienda" class="auth-logo-img">
+      <span class="auth-logo-text">Tienda</span>
+    </div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>Crear Cuenta</h2>
+      <p>Los campos con (*) son obligatorios</p>
+    </div>
+    <form (ngSubmit)="onRegistro()">
+      <div class="form-row">
+        <div class="form-col form-group">
+          <label>Primer Nombre (*)</label>
+          <input type="text" name="pNombre" [(ngModel)]="usuario.primerNombre" class="form-control" required placeholder="Primer Nombre">
+        </div>
+        <div class="form-col form-group">
+          <label>Segundo Nombre</label>
+          <input type="text" name="sNombre" [(ngModel)]="usuario.segundoNombre" class="form-control" placeholder="Segundo Nombre">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col form-group">
+          <label>Apellido Paterno (*)</label>
+          <input type="text" name="pApellido" [(ngModel)]="usuario.apellidoPaterno" class="form-control" required placeholder="Apellido Paterno">
+        </div>
+        <div class="form-col form-group">
+          <label>Apellido Materno (*)</label>
+          <input type="text" name="mApellido" [(ngModel)]="usuario.apellidoMaterno" class="form-control" placeholder="Apellido Materno">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Correo Electrónico (*)</label>
+        <input type="email" name="email" [(ngModel)]="usuario.correo" class="form-control" required placeholder="Correo Electrónico">
+      </div>
+      <div class="form-group">
+        <label>Teléfono (*)</label>
+        <input type="text" name="tel" [(ngModel)]="usuario.telefono" class="form-control" placeholder="Teléfono">
+      </div>
+      <div class="form-group">
+        <label>Contraseña (*)</label>
+        <input [type]="mostrarContrasena ? 'text' : 'password'" name="pass" [(ngModel)]="usuario.contrasena" class="form-control" required placeholder="********">
+      </div>
+      <div class="form-group">
+        <label>Repetir Contraseña (*)</label>
+        <input [type]="mostrarContrasena ? 'text' : 'password'" name="confirmPass" [(ngModel)]="confirmarContrasena" class="form-control" required placeholder="********">
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="reg-show-pass" name="reg-mostrar" [(ngModel)]="mostrarContrasena">
+        <label for="reg-show-pass">Mostrar contraseñas</label>
+      </div>
+      <button type="submit" class="btn-submit">Registrarse</button>
+    </form>
+    <div class="auth-footer">
+      <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="admin-container">
+  <div class="admin-card">
+    <h2><i class="bi bi-bar-chart-line-fill me-2"></i>Dashboard de Ventas por Vendedor</h2>
+    <p class="subtitle">
+      Montos sobre pedidos <strong>PAGADOS</strong>. Cada vendedor recibe el <strong>90%</strong> y la tienda
+      retiene el <strong>10%</strong> de comisión.
+    </p>
+
+    @if (cargando) {
+      <div class="estado-vacio">
+        <div class="spinner"></div>
+        <p>Cargando datos de ventas...</p>
+      </div>
+    } @else {
+
+      <div class="barra-busqueda">
+        <i class="bi bi-search"></i>
+        <input type="text" [(ngModel)]="filtro" (ngModelChange)="onFiltroCambio()" placeholder="Buscar por tienda / vendedor...">
+      </div>
+
+      <div class="resumen-cards">
+        <div class="resumen-item total">
+          <span class="resumen-label">Ventas totales (PAGADAS)</span>
+          <span class="resumen-valor">S/ {{ totalGeneral | number:'1.2-2' }}</span>
+        </div>
+        <div class="resumen-item vendedores">
+          <span class="resumen-label">Total a pagar a vendedores</span>
+          <span class="resumen-valor">S/ {{ totalPagarVendedores | number:'1.2-2' }}</span>
+        </div>
+        <div class="resumen-item tienda">
+          <span class="resumen-label">Comisión total tienda</span>
+          <span class="resumen-valor">S/ {{ totalComisionTienda | number:'1.2-2' }}</span>
+        </div>
+      </div>
+
+      @if (ventasFiltradas.length > 0) {
+        <div class="grafico-wrapper">
+          <canvas #graficoVentas></canvas>
+        </div>
+      }
+
+      <div class="table-responsive table-scroll">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Tienda / Vendedor</th>
+              <th class="num">Unidades vendidas</th>
+              <th class="num">Total vendido</th>
+              <th class="num">A pagar (90%)</th>
+              <th class="num">Comisión tienda (10%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (v of ventasFiltradas; track v.idVendedor) {
+              <tr>
+                <td><strong>{{ v.nombreTienda }}</strong></td>
+                <td class="num">{{ v.unidadesVendidas }}</td>
+                <td class="num">S/ {{ v.totalVendido | number:'1.2-2' }}</td>
+                <td class="num resaltado-azul">S/ {{ v.pagoVendedor | number:'1.2-2' }}</td>
+                <td class="num resaltado-verde">S/ {{ v.comisionTienda | number:'1.2-2' }}</td>
+              </tr>
+            }
+            @if (ventasFiltradas.length === 0) {
+              <tr>
+                <td colspan="5" class="sin-datos">No se encontraron vendedores.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

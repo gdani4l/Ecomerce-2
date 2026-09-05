@@ -1,0 +1,82 @@
+<div class="admin-container">
+  <div class="admin-card">
+    <h2><i class="bi bi-box-seam-fill me-2"></i>Disponibilidad de Productos</h2>
+    <p class="subtitle">Controla qué productos se muestran en la tienda. Los no disponibles no aparecen en el inicio ni en las búsquedas.</p>
+
+    @if (mensaje) {
+      <div class="banner" [class.banner-exito]="tipoMensaje === 'exito'" [class.banner-error]="tipoMensaje === 'error'">
+        {{ mensaje }}
+      </div>
+    }
+
+    <div class="filtros-fila">
+      <div class="barra-busqueda">
+        <i class="bi bi-search"></i>
+        <input type="text" [(ngModel)]="filtro" placeholder="Buscar por producto o tienda...">
+      </div>
+      <select class="select-estado" [(ngModel)]="filtroEstado">
+        <option value="TODOS">Todos los estados</option>
+        <option value="DISPONIBLE">Disponibles</option>
+        <option value="NO_DISPONIBLE">No disponibles</option>
+      </select>
+    </div>
+
+    @if (cargando) {
+      <div class="estado-vacio">
+        <div class="spinner"></div>
+        <p>Cargando productos...</p>
+      </div>
+    } @else {
+      <div class="table-responsive table-scroll">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Tienda</th>
+              <th class="num">Precio</th>
+              <th class="num">Stock</th>
+              <th>Estado</th>
+              <th class="acciones-col">Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of productosFiltrados; track p.idProducto) {
+              <tr>
+                <td>
+                  <div class="prod-celda">
+                    <img
+                      [src]="p.imagenes && p.imagenes.length > 0 ? p.imagenes[0].urlImagen : 'images/tienda/logo.png'"
+                      [alt]="p.nombre" (error)="manejarErrorImagen($event)">
+                    <strong>{{ p.nombre }}</strong>
+                  </div>
+                </td>
+                <td><span class="tienda-tag">{{ p.nombreTienda }}</span></td>
+                <td class="num">S/ {{ p.precio | number:'1.2-2' }}</td>
+                <td class="num" [class.stock-bajo]="p.stock <= 5">{{ p.stock }}</td>
+                <td>
+                  <span class="estado-pill" [class.activo]="p.estado === 'DISPONIBLE'" [class.inactivo]="p.estado !== 'DISPONIBLE'">
+                    {{ p.estado === 'DISPONIBLE' ? 'Disponible' : 'No disponible' }}
+                  </span>
+                </td>
+                <td class="acciones-col">
+                  <button
+                    class="btn-toggle"
+                    [class.btn-ocultar]="p.estado === 'DISPONIBLE'"
+                    [class.btn-mostrar]="p.estado !== 'DISPONIBLE'"
+                    (click)="cambiarDisponibilidad(p)">
+                    {{ p.estado === 'DISPONIBLE' ? 'Marcar no disponible' : 'Marcar disponible' }}
+                  </button>
+                </td>
+              </tr>
+            }
+            @if (productosFiltrados.length === 0) {
+              <tr>
+                <td colspan="6" class="sin-datos">No se encontraron productos.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

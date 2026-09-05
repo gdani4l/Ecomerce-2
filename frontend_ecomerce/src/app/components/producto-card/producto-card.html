@@ -1,0 +1,20 @@
+<div class="card-producto">
+  <div class="contenedor-imagen" (click)="verDetalle(producto.idProducto)" style="cursor: pointer;">
+    <img
+      [src]="producto.imagenes && producto.imagenes.length > 0 ? producto.imagenes[0].urlImagen : 'images/tienda/logo.png'"
+      [alt]="producto.nombre" (error)="manejarErrorImagen($event)" priority />
+  </div>
+  <div class="info-producto">
+    <h3 (click)="verDetalle(producto.idProducto)" style="cursor: pointer;">{{ producto.nombre }}</h3>
+    <p class="descripcion">{{ producto.descripcion }}</p>
+    <div class="fila-precio">
+      <span class="precio">{{ producto.precio | currency:'S/. ' }}</span>
+      <span class="stock" [class.bajo]="producto.stock <= 5">
+        Stock: {{ producto.stock }}
+      </span>
+    </div>
+    <button class="btn-agregar" [disabled]="producto.stock === 0" (click)="agregarAlCarrito()">
+      {{ producto.stock > 0 ? 'Agregar al carrito' : 'Agotado' }}
+    </button>
+  </div>
+</div>

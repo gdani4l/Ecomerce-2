@@ -1,0 +1,133 @@
+<app-navbar></app-navbar>
+
+<div class="solicitud-layout-wrapper">
+  <aside class="sidebar-solicitudes">
+    <h3><i class="bi bi-journal-text me-2 text-primary"></i> Mis Solicitudes</h3>
+    <p class="sidebar-subtitle">Historial de productos enviados a evaluación</p>
+
+    <div class="solicitudes-list-container">
+      @for (sol of historialSolicitudes; track sol.idSolicitud) {
+        <div class="solicitud-item-card">
+          <div class="solicitud-item-header">
+            <h4>{{ sol.nombre }}</h4>
+            <span class="badge-status" 
+                  [ngClass]="{
+                    'status-pendiente': sol.estado === 'PENDIENTE',
+                    'status-aprobado': sol.estado === 'APROBADO',
+                    'status-rechazado': sol.estado === 'RECHAZADO'
+                  }">
+              {{ sol.estado }}
+            </span>
+          </div>
+          <p class="solicitud-item-desc">{{ sol.descripcion }}</p>
+          <div class="solicitud-item-meta">
+            <span>S/ {{ sol.precio | number:'1.2-2' }}</span>
+            <span>Stock: {{ sol.stock }}</span>
+          </div>
+        </div>
+      } @empty {
+        <div class="sidebar-empty-state">
+          <i class="bi bi-inbox text-muted fs-3 d-block mb-1"></i>
+          <p>Aún no has enviado ninguna solicitud.</p>
+        </div>
+      }
+    </div>
+  </aside>
+
+  <div class="solicitud-container">
+    <div class="solicitud-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <h2><i class="bi bi-box-seam me-2 text-primary"></i> Nueva Solicitud de Venta</h2>
+        <button type="button" class="btn-nav" (click)="router.navigate(['/inicio'])" [disabled]="cargando" style="border: 1px solid #cccccc; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 13px; background: #ffffff; cursor: pointer;">
+          <i class="bi bi-arrow-left me-2"></i>Volver al Inicio
+        </button>
+      </div>
+      <p class="subtitle">Ingresa los datos del producto para que un administrador evalúe su aprobación.</p>
+
+      @if (mensajeExito) {
+        <div class="alert alert-success">
+          <i class="bi bi-check-circle-fill me-2"></i>{{ mensajeExito }}
+        </div>
+      }
+      @if (mensajeError) {
+        <div class="alert alert-danger">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ mensajeError }}
+        </div>
+      }
+
+      <form (ngSubmit)="enviarSolicitud()" #formSolicitud="ngForm">
+        <div class="form-group">
+          <label for="nombre">Nombre del Producto *</label>
+          <input type="text" id="nombre" [(ngModel)]="nombre" name="nombre" required [disabled]="cargando" placeholder="Ej. Laptop ASUS Gaming">
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="categoria">Categoría *</label>
+            <select id="categoria" [(ngModel)]="idCategoria" name="idCategoria" required [disabled]="cargando">
+              <option value="" disabled selected>Selecciona una categoría</option>
+              @for (cat of categorias; track cat.idCategoria) {
+                <option [value]="cat.idCategoria">{{ cat.nombre }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="precio">Precio (S/) *</label>
+            <input type="number" id="precio" [(ngModel)]="precio" name="precio" step="0.01" required [disabled]="cargando" placeholder="0.00">
+          </div>
+
+          <div class="form-group">
+            <label for="stock">Stock Disponible *</label>
+            <input type="number" id="stock" [(ngModel)]="stock" name="stock" required [disabled]="cargando" placeholder="1">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="descripcion">Descripción del Producto *</label>
+          <textarea id="descripcion" [(ngModel)]="descripcion" name="descripcion" rows="4" [disabled]="cargando" placeholder="Escribe los detalles y especificaciones del producto..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Imágenes del Producto (Máximo 10) *</label>
+          <div class="upload-zone" [class.disabled-zone]="cargando || imagenesSeleccionadas.length >= 10">
+            <input type="file" id="fotos" (change)="onFileSelected($event)" accept="image/*" multiple [disabled]="cargando || imagenesSeleccionadas.length >= 10">
+            <label for="fotos" class="upload-label">
+              <i class="bi bi-cloud-arrow-up-fill fs-3 d-block mb-1"></i> Seleccionar imágenes
+            </label>
+          </div>
+          <p class="info-text"><i class="bi bi-info-circle me-2"></i> La primera imagen de la lista se utilizará como portada de la tarjeta del producto.</p>
+        </div>
+
+        @if (previsualizaciones.length > 0) {
+          <div class="preview-container">
+            @for (url of previsualizaciones; track url; let i = $index) {
+              <div class="preview-box" [class.main-image]="i === 0">
+                <img [src]="url" alt="Previsualización">
+                @if (i === 0) {
+                  <span class="badge-portada"><i class="bi bi-star-fill me-2"></i>Portada</span>
+                }
+                <button type="button" class="btn-remove" (click)="eliminarImagen(i)" [disabled]="cargando">
+                  <i class="bi bi-x"></i>
+                </button>
+              </div>
+            }
+          </div>
+        }
+
+        <div class="form-actions" style="gap: 12px;">
+          <button type="button" class="btn-submit" (click)="router.navigate(['/inicio'])" [disabled]="cargando" style="background: #6c757d;">
+            <i class="bi bi-x-circle me-2"></i>Cancelar
+          </button>
+          <button type="submit" class="btn-submit" [disabled]="imagenesSeleccionadas.length === 0 || !idVendedor || cargando">
+            @if (cargando) {
+              <i class="bi bi-arrow-clockwise me-2 spin-icon"></i>Procesando...
+            } @else {
+              <i class="bi bi-send-check-fill me-2"></i> Enviar Solicitud
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<div class="empty-state">
+  <div class="empty-icono">
+    <i class="bi" [ngClass]="icono"></i>
+  </div>
+  <h3 class="empty-titulo">{{ titulo }}</h3>
+  @if (mensaje) {
+    <p class="empty-mensaje">{{ mensaje }}</p>
+  }
+  @if (textoBoton) {
+    <button class="empty-boton" (click)="ejecutar()">
+      <i class="bi" [ngClass]="iconoBoton"></i>{{ textoBoton }}
+    </button>
+  }
+</div>
