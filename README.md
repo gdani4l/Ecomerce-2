@@ -46,10 +46,3 @@ despliegue. No se deben guardar credenciales reales en el repositorio.
 
 Los pasos completos para ECR, EC2, RDS, S3 y CloudFront estan documentados en
 [`MIGRACION_AWS.md`](MIGRACION_AWS.md).
-
-## Seguridad
-
-- `.env` y `.env.aws` no deben subirse a GitHub.
-- La instancia EC2 debe acceder a S3 mediante un rol IAM, sin claves AWS en archivos.
-- Las contrasenas de RDS, JWT y servicios externos deben administrarse mediante
-  AWS Secrets Manager, SSM Parameter Store o variables protegidas de la instancia.
