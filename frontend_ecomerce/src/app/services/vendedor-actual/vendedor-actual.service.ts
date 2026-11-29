@@ -31,7 +31,7 @@ export class VendedorActualService {
     const idUsuario = datos.idUsuario;
 
     return this.http
-      .get<any>(`http://localhost:8080/api/vendedores/usuario/${idUsuario}`)
+      .get<any>(`/api/vendedores/usuario/${idUsuario}`)
       .pipe(
         map((vendedor: any) => {
           const id: number = vendedor.idVendedor || vendedor.id_vendedor;

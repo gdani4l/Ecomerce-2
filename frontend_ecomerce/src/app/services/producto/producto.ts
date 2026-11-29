@@ -24,7 +24,7 @@ export interface ProductoCard {
 })
 export class ProductoService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/api/productos/inicio';
+  private apiUrl = '/api/productos/inicio';
 
   obtenerProductosInicio(): Observable<ProductoCard[]> {
     return this.http.get<ProductoCard[]>(this.apiUrl);

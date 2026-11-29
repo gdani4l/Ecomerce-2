@@ -6,10 +6,12 @@ import {
   Output,
   EventEmitter,
   PLATFORM_ID,
+  OnDestroy,
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+import { Subject, Subscription, catchError, debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
 import { ProductoCompartidoService } from '../../services/producto-compartido';
 import { CarritoService } from '../../services/carrito/carrito';
 import { NotificacionService } from '../../services/notificacion/notificacion.service';
@@ -21,7 +23,7 @@ import { NotificacionService } from '../../services/notificacion/notificacion.se
   templateUrl: './navbar.html',
   styleUrls: ['./navbar.css'],
 })
-export class Navbar implements OnInit {
+export class Navbar implements OnInit, OnDestroy {
   public router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
   private platformId = inject(PLATFORM_ID);
@@ -29,6 +31,8 @@ export class Navbar implements OnInit {
   private productoCompartidoService = inject(ProductoCompartidoService);
   public carritoService = inject(CarritoService);
   public notificacionService = inject(NotificacionService);
+  private busquedaSubject = new Subject<string>();
+  private busquedaSub!: Subscription;
 
   @Output() buscar = new EventEmitter<string>();
 
@@ -41,6 +45,25 @@ export class Navbar implements OnInit {
   desplegarCarrito: boolean = false;
 
   ngOnInit(): void {
+    this.busquedaSub = this.busquedaSubject
+      .pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap((termino) => {
+          if (termino.length < 2) return of([]);
+          return this.http
+            .get<any[]>(
+              `/api/productos/sugerencias?nombre=${encodeURIComponent(termino)}`
+            )
+            .pipe(catchError(() => of([])));
+        })
+      )
+      .subscribe((res) => {
+        this.sugerencias = res.slice(0, 5);
+        this.mostrarSugerencias = this.sugerencias.length > 0;
+        this.cdr.markForCheck();
+      });
+
     if (isPlatformBrowser(this.platformId)) {
       const sesion = localStorage.getItem('usuario_sesion');
       if (sesion) {
@@ -62,27 +85,18 @@ export class Navbar implements OnInit {
     }
   }
 
+  ngOnDestroy(): void {
+    if (this.busquedaSub) this.busquedaSub.unsubscribe();
+  }
+
   onSearch(event: any): void {
-    const termino = event.target.value;
+    const termino = event.target.value.trim();
     this.buscar.emit(termino);
-    if (termino.trim().length >= 2) {
-      this.http
-        .get<any[]>(`http://localhost:8080/api/productos/sugerencias?nombre=${termino}`)
-        .subscribe({
-          next: (res) => {
-            this.sugerencias = res.slice(0, 5);
-            this.mostrarSugerencias = this.sugerencias.length > 0;
-            this.cdr.markForCheck();
-          },
-          error: () => {
-            this.sugerencias = [];
-            this.mostrarSugerencias = false;
-            this.cdr.markForCheck();
-          },
-        });
-    } else {
+    this.busquedaSubject.next(termino);
+    if (termino.length < 2) {
       this.sugerencias = [];
       this.mostrarSugerencias = false;
+      this.cdr.markForCheck();
     }
   }
 
@@ -107,9 +121,6 @@ export class Navbar implements OnInit {
 
   toggleCarrito(): void {
     this.desplegarCarrito = !this.desplegarCarrito;
-    if (this.desplegarCarrito) {
-      this.carritoService.cargarCarrito();
-    }
     this.cdr.markForCheck();
   }
 
@@ -149,7 +160,6 @@ export class Navbar implements OnInit {
   }
 
   irPanelControl(): void {
-    this.notificacionService.actualizarPendientes();
     this.router.navigate(['/panel-control']);
   }
 }

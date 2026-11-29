@@ -1,0 +1,26 @@
+# Credenciales y configuracion privada
+.env
+.env.*
+!.env.example
+!.env.aws.example
+Cuentas.txt
+Comandos BD.txt
+
+# Dependencias y resultados de compilacion
+**/node_modules/
+**/target/
+**/.angular/
+**/dist/
+
+# Respaldos locales (el script versionado esta en init-db/backup.sql)
+/backup.sql
+*.zip
+*.bak
+
+# IDE, sistema operativo y registros
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+

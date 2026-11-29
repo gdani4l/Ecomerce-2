@@ -37,7 +37,7 @@ export class ProductosTopComponent implements OnInit, AfterViewInit, OnDestroy {
     const sesion = localStorage.getItem('usuario_sesion');
     if (!sesion) { this.cargando = false; return; }
     const datos = JSON.parse(sesion);
-    this.http.get<any>(`http://localhost:8080/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
+    this.http.get<any>(`/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
       next: (v) => { this.idVendedor = v.idVendedor || v.id_vendedor; this.cargar(); },
       error: () => { this.cargando = false; this.cdr.markForCheck(); },
     });
@@ -48,7 +48,7 @@ export class ProductosTopComponent implements OnInit, AfterViewInit, OnDestroy {
     this.cargando = true;
     this.cdr.markForCheck();
 
-    let url = `http://localhost:8080/api/vendedor-reportes/${this.idVendedor}/productos-top?limite=10&`;
+    let url = `/api/vendedor-reportes/${this.idVendedor}/productos-top?limite=10&`;
     if (this.desde) url += `desde=${this.desde}&`;
     if (this.hasta) url += `hasta=${this.hasta}`;
 

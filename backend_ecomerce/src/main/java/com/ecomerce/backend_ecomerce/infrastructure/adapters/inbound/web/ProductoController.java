@@ -6,7 +6,7 @@ import com.ecomerce.backend_ecomerce.infrastructure.adapters.inbound.web.dto.Pro
 import com.ecomerce.backend_ecomerce.ports.inbound.ObtenerDetalleProductoUseCase;
 import com.ecomerce.backend_ecomerce.ports.inbound.ObtenerProductosInicioUseCase;
 import com.ecomerce.backend_ecomerce.ports.outbound.ProductoRepositoryPort;
-import com.ecomerce.backend_ecomerce.infrastructure.adapters.outbound.cloudinary.CloudinaryAdapter;
+import com.ecomerce.backend_ecomerce.ports.outbound.ImageStoragePort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -20,22 +20,21 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/productos")
-@CrossOrigin(origins = "http://localhost:4200")
 public class ProductoController {
 
     private final ObtenerProductosInicioUseCase obtenerProductosInicioUseCase;
     private final ObtenerDetalleProductoUseCase obtenerDetalleProductoUseCase;
     private final ProductoRepositoryPort productoRepositoryPort;
-    private final CloudinaryAdapter cloudinaryAdapter;
+    private final ImageStoragePort imageStoragePort;
 
     public ProductoController(ObtenerProductosInicioUseCase obtenerProductosInicioUseCase,
             ObtenerDetalleProductoUseCase obtenerDetalleProductoUseCase,
             ProductoRepositoryPort productoRepositoryPort,
-            CloudinaryAdapter cloudinaryAdapter) {
+            ImageStoragePort imageStoragePort) {
         this.obtenerProductosInicioUseCase = obtenerProductosInicioUseCase;
         this.obtenerDetalleProductoUseCase = obtenerDetalleProductoUseCase;
         this.productoRepositoryPort = productoRepositoryPort;
-        this.cloudinaryAdapter = cloudinaryAdapter;
+        this.imageStoragePort = imageStoragePort;
     }
 
     @GetMapping("/inicio")
@@ -74,7 +73,7 @@ public class ProductoController {
             @RequestParam("foto") MultipartFile foto) {
 
         try {
-            String urlImagenCloudinary = cloudinaryAdapter.subirImagen(foto);
+            String urlImagen = imageStoragePort.subirImagen(foto);
 
             Producto nuevoProducto = new Producto();
             nuevoProducto.setIdVendedor(idVendedor);
@@ -86,7 +85,7 @@ public class ProductoController {
             nuevoProducto.setEstado(estado);
 
             ProductoImagen imagen = new ProductoImagen();
-            imagen.setUrlImagen(urlImagenCloudinary);
+            imagen.setUrlImagen(urlImagen);
 
             List<ProductoImagen> listaImagenes = new ArrayList<>();
             listaImagenes.add(imagen);
@@ -96,7 +95,7 @@ public class ProductoController {
 
         } catch (IOException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error al subir la imagen a Cloudinary: " + e.getMessage());
+                    .body("Error al subir la imagen: " + e.getMessage());
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }

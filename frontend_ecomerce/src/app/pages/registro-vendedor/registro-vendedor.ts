@@ -70,7 +70,7 @@ export class RegistroVendedorComponent implements OnInit {
   }
 
   private cargarDatosPerfil(): void {
-    this.http.get<any>(`http://localhost:8080/api/perfil/usuario/${this.idUsuario}`).subscribe({
+    this.http.get<any>(`/api/perfil/usuario/${this.idUsuario}`).subscribe({
       next: (perfil: any) => {
         const tipoDoc = perfil.tipoDocumento || 'DNI';
 
@@ -174,7 +174,7 @@ export class RegistroVendedorComponent implements OnInit {
     this.mensajeRuc = '';
     this.cdr.markForCheck();
 
-    this.http.post<any>('http://localhost:8080/api/consulta/ruc', { ruc }).subscribe({
+    this.http.post<any>('/api/consulta/ruc', { ruc }).subscribe({
       next: (res) => {
         const data = res?.data;
         if (data?.nombre_o_razon_social) {
@@ -205,7 +205,7 @@ export class RegistroVendedorComponent implements OnInit {
       ...this.formRegistro.getRawValue(),
     };
 
-    this.http.post('http://localhost:8080/api/vendedores/registrar', payload).subscribe({
+    this.http.post('/api/vendedores/registrar', payload).subscribe({
       next: () => {
         this.mensajeExito = 'Registro completado de forma exitosa';
         this.mensajeError = '';
@@ -219,7 +219,7 @@ export class RegistroVendedorComponent implements OnInit {
         };
 
         if (isPlatformBrowser(this.platformId)) {
-          this.http.post<any>('http://localhost:8080/api/auth/refresh', {}).subscribe({
+          this.http.post<any>('/api/auth/refresh', {}).subscribe({
             next: (res) => {
               localStorage.setItem('token', res.token);
               localStorage.setItem('usuario_sesion', JSON.stringify(res.usuario));

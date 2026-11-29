@@ -53,7 +53,7 @@ export class CheckoutComponent implements OnInit {
       return;
     }
 
-    this.http.post<any>(`http://localhost:8080/api/checkout/iniciar/${idUsuario}`, {}).subscribe({
+    this.http.post<any>(`/api/checkout/iniciar/${idUsuario}`, {}).subscribe({
       next: (res) => {
         this.datosCheckout = res;
         this.cargando = false;
@@ -86,6 +86,8 @@ export class CheckoutComponent implements OnInit {
   }
 
   procesarPago(): void {
+    if (this.pagoProcesando) return;
+
     if (this.metodoPago === 'TARJETA') {
       const numero = this.numeroTarjeta.replace(/\s/g, '');
       if (numero.length < 16) {
@@ -128,7 +130,7 @@ export class CheckoutComponent implements OnInit {
       metodoPago: this.metodoPago
     };
 
-    this.http.post('http://localhost:8080/api/pagos/confirmar', request, { responseType: 'text' }).subscribe({
+    this.http.post('/api/pagos/confirmar', request, { responseType: 'text' }).subscribe({
       next: () => {
         this.alertService.mostrar('¡Pago exitoso! Hemos recibido tu orden.', 'exito');
         this.router.navigate(['/inicio']);

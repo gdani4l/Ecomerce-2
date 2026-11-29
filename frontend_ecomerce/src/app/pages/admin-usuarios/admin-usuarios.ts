@@ -34,7 +34,7 @@ export class AdminUsuariosComponent implements OnInit {
 
   cargarUsuarios(): void {
     this.cargando = true;
-    this.http.get<UsuarioAdmin[]>('http://localhost:8080/api/admin/usuarios').subscribe({
+    this.http.get<UsuarioAdmin[]>('/api/admin/usuarios').subscribe({
       next: (res) => {
         this.usuarios = res;
         this.cargando = false;
@@ -58,7 +58,7 @@ export class AdminUsuariosComponent implements OnInit {
 
   cambiarEstado(usuario: UsuarioAdmin): void {
     const nuevoEstado = usuario.estado === 'ACTIVO' ? 'INACTIVO' : 'ACTIVO';
-    this.http.put(`http://localhost:8080/api/admin/usuarios/${usuario.idUsuario}/estado`, { estado: nuevoEstado })
+    this.http.put(`/api/admin/usuarios/${usuario.idUsuario}/estado`, { estado: nuevoEstado })
       .subscribe({
         next: () => {
           usuario.estado = nuevoEstado;

@@ -37,7 +37,7 @@ export class AdminProductosComponent implements OnInit {
 
   cargarProductos(): void {
     this.cargando = true;
-    this.http.get<ProductoAdmin[]>('http://localhost:8080/api/admin/productos').subscribe({
+    this.http.get<ProductoAdmin[]>('/api/admin/productos').subscribe({
       next: (res) => {
         this.productos = res;
         this.cargando = false;
@@ -67,7 +67,7 @@ export class AdminProductosComponent implements OnInit {
 
   cambiarDisponibilidad(producto: ProductoAdmin): void {
     const nuevoEstado = producto.estado === 'DISPONIBLE' ? 'NO_DISPONIBLE' : 'DISPONIBLE';
-    this.http.put(`http://localhost:8080/api/admin/productos/${producto.idProducto}/estado`, { estado: nuevoEstado })
+    this.http.put(`/api/admin/productos/${producto.idProducto}/estado`, { estado: nuevoEstado })
       .subscribe({
         next: () => {
           producto.estado = nuevoEstado;

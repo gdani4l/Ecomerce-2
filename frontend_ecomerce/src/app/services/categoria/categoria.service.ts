@@ -13,7 +13,7 @@ export interface Categoria {
 })
 export class CategoriaService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/api/admin/categorias';
+  private apiUrl = '/api/admin/categorias';
 
   listarTodas(): Observable<Categoria[]> {
     return this.http.get<Categoria[]>(this.apiUrl);

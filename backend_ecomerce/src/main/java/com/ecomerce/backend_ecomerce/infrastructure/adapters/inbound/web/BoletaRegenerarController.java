@@ -12,7 +12,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/boletas-admin")
-@CrossOrigin(origins = "http://localhost:4200")
 public class BoletaRegenerarController {
 
     private final BoletaService boletaService;

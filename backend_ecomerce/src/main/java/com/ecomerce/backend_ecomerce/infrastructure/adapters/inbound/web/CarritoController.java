@@ -10,7 +10,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/carrito")
-@CrossOrigin(origins = "http://localhost:4200")
 public class CarritoController {
 
     private final GestionarCarritoUseCase gestionarCarritoUseCase;

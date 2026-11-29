@@ -64,7 +64,7 @@ export class AdminDashboardGananciasComponent implements OnInit, AfterViewInit, 
   cargar(): void {
     this.cargando = true;
     this.cdr.markForCheck();
-    this.http.get<Ganancias>(`http://localhost:8080/api/admin/ganancias?periodo=${this.periodo}`).subscribe({
+    this.http.get<Ganancias>(`/api/admin/ganancias?periodo=${this.periodo}`).subscribe({
       next: (res) => {
         this.datos = res;
         this.cargando = false;

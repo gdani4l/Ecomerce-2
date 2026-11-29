@@ -9,7 +9,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/recuperacion")
-@CrossOrigin(origins = "http://localhost:4200")
 public class RecuperacionPasswordController {
 
     private final RecuperacionPasswordService recuperacionService;

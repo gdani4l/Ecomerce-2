@@ -84,7 +84,8 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
 
     private boolean esPublico(String ruta, String metodo) {
         if (ruta.equals("/api/auth/login") || ruta.equals("/api/auth/registro-comprador")
-                || ruta.startsWith("/api/recuperacion/") || ruta.equals("/api/usuarios")) {
+                || ruta.startsWith("/api/recuperacion/") || ruta.equals("/api/usuarios")
+                || ruta.equals("/api/health")) {
             return true;
         }
         return "GET".equalsIgnoreCase(metodo)

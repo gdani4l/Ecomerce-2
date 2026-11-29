@@ -2,6 +2,8 @@ package com.ecomerce.backend_ecomerce.infrastructure.adapters.outbound.cloudinar
 
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
+import com.ecomerce.backend_ecomerce.ports.outbound.ImageStoragePort;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
@@ -9,7 +11,8 @@ import java.io.IOException;
 import java.util.Map;
 
 @Component
-public class CloudinaryAdapter {
+@ConditionalOnProperty(name = "storage.provider", havingValue = "cloudinary")
+public class CloudinaryAdapter implements ImageStoragePort {
 
     private final Cloudinary cloudinary;
 
@@ -23,6 +26,7 @@ public class CloudinaryAdapter {
                 "api_secret", apiSecret));
     }
 
+    @Override
     public String subirImagen(MultipartFile archivo) throws IOException {
         if (archivo.isEmpty()) {
             throw new IllegalArgumentException("El archivo de imagen no puede estar vacío");

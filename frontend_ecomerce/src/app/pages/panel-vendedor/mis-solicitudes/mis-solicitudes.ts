@@ -33,7 +33,7 @@ export class MisSolicitudesComponent implements OnInit {
       return;
     }
     const datos = JSON.parse(sesion);
-    this.http.get<any>(`http://localhost:8080/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
+    this.http.get<any>(`/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
       next: (vendedor) => {
         this.idVendedor = vendedor.idVendedor || vendedor.id_vendedor;
         this.cargarSolicitudes();
@@ -46,7 +46,7 @@ export class MisSolicitudesComponent implements OnInit {
   }
 
   cargarSolicitudes(): void {
-    this.http.get<any[]>('http://localhost:8080/api/solicitudes/historial').subscribe({
+    this.http.get<any[]>('/api/solicitudes/historial').subscribe({
       next: (res) => {
         this.solicitudes = res.filter((s) => s.idVendedor === this.idVendedor);
         this.cargando = false;

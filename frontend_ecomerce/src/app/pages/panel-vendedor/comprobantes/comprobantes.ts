@@ -30,14 +30,14 @@ export class ComprobantesVendedorComponent implements OnInit {
     const sesion = localStorage.getItem('usuario_sesion');
     if (!sesion) { this.cargando = false; return; }
     const datos = JSON.parse(sesion);
-    this.http.get<any>(`http://localhost:8080/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
+    this.http.get<any>(`/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
       next: (v) => { this.idVendedor = v.idVendedor || v.id_vendedor; this.cargar(); },
       error: () => { this.cargando = false; this.cdr.markForCheck(); },
     });
   }
 
   cargar(): void {
-    this.http.get<any[]>(`http://localhost:8080/api/boletas/vendedor/${this.idVendedor}`).subscribe({
+    this.http.get<any[]>(`/api/boletas/vendedor/${this.idVendedor}`).subscribe({
       next: (res) => { this.boletas = res; this.cargando = false; this.cdr.markForCheck(); },
       error: () => { this.cargando = false; this.cdr.markForCheck(); },
     });
@@ -55,7 +55,7 @@ export class ComprobantesVendedorComponent implements OnInit {
     this.descargando = boleta.idBoleta;
     this.cdr.markForCheck();
     this.http
-      .get(`http://localhost:8080/api/boletas/${boleta.idBoleta}/descargar`, { responseType: 'blob' })
+      .get(`/api/boletas/${boleta.idBoleta}/descargar`, { responseType: 'blob' })
       .subscribe({
         next: (blob) => {
           const url = window.URL.createObjectURL(blob);

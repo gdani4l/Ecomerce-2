@@ -47,7 +47,7 @@ export class GananciasVendedorComponent implements OnInit, AfterViewInit, OnDest
     const sesion = localStorage.getItem('usuario_sesion');
     if (!sesion) { this.cargando = false; return; }
     const datos = JSON.parse(sesion);
-    this.http.get<any>(`http://localhost:8080/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
+    this.http.get<any>(`/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
       next: (v) => { this.idVendedor = v.idVendedor || v.id_vendedor; this.cargar(); },
       error: () => { this.cargando = false; this.cdr.markForCheck(); },
     });
@@ -56,7 +56,7 @@ export class GananciasVendedorComponent implements OnInit, AfterViewInit, OnDest
   private cargar(): void {
     this.cargando = true;
     this.cdr.markForCheck();
-    this.http.get<any>(`http://localhost:8080/api/vendedor-reportes/${this.idVendedor}/ganancias?periodo=${this.periodo}`).subscribe({
+    this.http.get<any>(`/api/vendedor-reportes/${this.idVendedor}/ganancias?periodo=${this.periodo}`).subscribe({
       next: (res) => {
         this.datos = res;
         this.cargando = false;

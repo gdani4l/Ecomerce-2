@@ -14,7 +14,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/admin/categorias")
-@CrossOrigin(origins = "http://localhost:4200")
 public class CategoriaAdminController {
     private static final Logger log = LoggerFactory.getLogger(CategoriaAdminController.class);
     private final CategoriaService categoriaService;

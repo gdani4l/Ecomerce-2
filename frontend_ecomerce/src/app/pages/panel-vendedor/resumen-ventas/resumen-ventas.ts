@@ -47,7 +47,7 @@ export class ResumenVentasComponent implements OnInit, AfterViewInit, OnDestroy 
       return;
     }
     const datos = JSON.parse(sesion);
-    this.http.get<any>(`http://localhost:8080/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
+    this.http.get<any>(`/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
       next: (v) => {
         this.idVendedor = v.idVendedor || v.id_vendedor;
         this.cargar();
@@ -61,7 +61,7 @@ export class ResumenVentasComponent implements OnInit, AfterViewInit, OnDestroy 
     this.cargando = true;
     this.cdr.markForCheck();
 
-    let url = `http://localhost:8080/api/vendedor-reportes/${this.idVendedor}/resumen?`;
+    let url = `/api/vendedor-reportes/${this.idVendedor}/resumen?`;
     if (this.desde) url += `desde=${this.desde}&`;
     if (this.hasta) url += `hasta=${this.hasta}`;
 

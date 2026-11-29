@@ -3,7 +3,7 @@
 <div class="checkout-contenedor">
   <div class="checkout-header">
     <h1>Finalizar Compra</h1>
-    <p>Estás a un paso de completar tu pedido de forma segura.</p>
+    <p>Estás a un paso de completar tu pedido.</p>
   </div>
 
   @if (cargando) {
@@ -32,10 +32,11 @@
           <span>S/ {{ datosCheckout.total | number:'1.2-2' }}</span>
         </div>
 
-        <div class="seguridad-badge">
+        <!--<div class="seguridad-badge">
           <i class="bi bi-shield-lock-fill"></i>
           <span>Pago 100% seguro y encriptado</span>
         </div>
+      </div>-->
       </div>
 
       <div class="pago-card">
@@ -66,11 +67,10 @@
                 />
                 <i class="bi bi-credit-card icono-campo"></i>
               </div>
-              <small class="hint">Prueba: <strong>4111 1111 1111 1111</strong> (aprueba) · <strong>4000 0000 0000 0002</strong> (rechaza)</small>
             </div>
 
             <div class="campo-grupo">
-              <label>Nombre del titular</label>
+              <label>Nombre</label>
               <input
                 type="text"
                 [(ngModel)]="nombreTarjeta"
@@ -137,7 +137,7 @@
             </div>
 
             <div class="campo-grupo">
-              <label>Código de aprobación (6 dígitos)</label>
+              <label>Código de aprobación</label>
               <input
                 type="text"
                 [(ngModel)]="codigoYape"
@@ -149,7 +149,7 @@
           </div>
         }
 
-        <button class="btn-pagar" (click)="procesarPago()">
+        <button class="btn-pagar" [disabled]="pagoProcesando" (click)="procesarPago()">
           <i class="bi bi-lock-fill"></i>
           Pagar S/ {{ datosCheckout.total | number:'1.2-2' }}
         </button>

@@ -8,11 +8,13 @@ import { isPlatformBrowser } from '@angular/common';
 export class CarritoService {
   private http = inject(HttpClient);
   private platformId = inject(PLATFORM_ID);
-  private urlApi = 'http://localhost:8080/api/carrito';
+  private urlApi = '/api/carrito';
 
   public items = signal<any[]>([]);
   public totalProductos = signal<number>(0);
   private idUsuarioLogueado: number | null = null;
+  private usuarioCarritoCargado: number | null = null;
+  private cargaEnCurso = false;
 
   constructor() {
     this.inicializarCarrito();
@@ -41,10 +43,18 @@ export class CarritoService {
     }
 
     if (!this.idUsuarioLogueado) return;
+    if (this.usuarioCarritoCargado === this.idUsuarioLogueado || this.cargaEnCurso) return;
+
+    this.cargaEnCurso = true;
     this.http.get<any[]>(`${this.urlApi}/comprador/${this.idUsuarioLogueado}`).subscribe({
       next: (res) => {
         this.items.set(res);
         this.actualizarContadores();
+        this.usuarioCarritoCargado = this.idUsuarioLogueado;
+        this.cargaEnCurso = false;
+      },
+      error: () => {
+        this.cargaEnCurso = false;
       },
     });
   }
@@ -114,6 +124,8 @@ export class CarritoService {
 
   public limpiarCarritoMemoria(): void {
     this.idUsuarioLogueado = null;
+    this.usuarioCarritoCargado = null;
+    this.cargaEnCurso = false;
     this.items.set([]);
     this.totalProductos.set(0);
   }

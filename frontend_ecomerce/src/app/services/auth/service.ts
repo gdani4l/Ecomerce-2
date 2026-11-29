@@ -7,8 +7,8 @@ import { Observable } from 'rxjs';
 })
 export class AuthService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/api/auth';
-  private recuperacionUrl = 'http://localhost:8080/api/recuperacion';
+  private apiUrl = '/api/auth';
+  private recuperacionUrl = '/api/recuperacion';
 
   login(correo: string, contrasena: string): Observable<any> {
     return this.http.post(`${this.apiUrl}/login`, { correo, contrasena });

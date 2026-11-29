@@ -12,7 +12,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/consulta")
-@CrossOrigin(origins = "http://localhost:4200")
 public class ConsultaRucController {
 
     @Value("${apiperu.token}")

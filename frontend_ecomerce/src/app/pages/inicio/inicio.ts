@@ -2,7 +2,7 @@ import { Component, inject, OnInit, ChangeDetectorRef, OnDestroy } from '@angula
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription, catchError, debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
 import { Navbar } from '../../components/navbar/navbar';
 import { ProductoCompartidoService } from '../../services/producto-compartido';
 import { AlertComponent } from '../../components/alert/alert';
@@ -20,7 +20,9 @@ export class Inicio implements OnInit, OnDestroy {
   private http = inject(HttpClient);
   private cdr = inject(ChangeDetectorRef);
   private productoCompartidoService = inject(ProductoCompartidoService);
-  private sub!: Subscription;
+  private filtroSub!: Subscription;
+  private productoSub!: Subscription;
+  private filtroSubject = new Subject<string>();
 
   productos: any[] = [];
   categorias: any[] = [];
@@ -32,9 +34,24 @@ export class Inicio implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.cargarCategorias();
-    this.cargarProductos();
 
-    this.sub = this.productoCompartidoService.productoSeleccionado$.subscribe((producto: any) => {
+    this.filtroSub = this.filtroSubject
+      .pipe(
+        debounceTime(250),
+        distinctUntilChanged(),
+        switchMap((url) => this.http.get<any[]>(url).pipe(catchError(() => of(null))))
+      )
+      .subscribe((res) => {
+        if (res) {
+          this.productos = res;
+        }
+        this.cargando = false;
+        this.cdr.markForCheck();
+      });
+
+    this.aplicarFiltros();
+
+    this.productoSub = this.productoCompartidoService.productoSeleccionado$.subscribe((producto: any) => {
       this.productos = [producto];
       this.cargando = false;
       this.cdr.markForCheck();
@@ -42,11 +59,12 @@ export class Inicio implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    if (this.sub) this.sub.unsubscribe();
+    if (this.filtroSub) this.filtroSub.unsubscribe();
+    if (this.productoSub) this.productoSub.unsubscribe();
   }
 
   cargarCategorias(): void {
-    this.http.get<any[]>('http://localhost:8080/api/categorias').subscribe({
+    this.http.get<any[]>('/api/categorias').subscribe({
       next: (res) => {
         this.categorias = res;
         this.cdr.markForCheck();
@@ -54,34 +72,20 @@ export class Inicio implements OnInit, OnDestroy {
     });
   }
 
-  cargarProductos(): void {
-    this.cargando = true;
-    this.cdr.markForCheck();
-
-    let url = `http://localhost:8080/api/productos/filtrar?`;
-    if (this.categoriaSeleccionada) url += `categoria=${this.categoriaSeleccionada}&`;
-    if (this.precioMaximo) url += `precioMax=${this.precioMaximo}`;
-
-    this.http.get<any[]>(url).subscribe({
-      next: (res) => {
-        this.productos = res;
-        this.cargando = false;
-        this.cdr.markForCheck();
-      },
-      error: () => {
-        this.cargando = false;
-        this.cdr.markForCheck();
-      },
-    });
-  }
-
   aplicarFiltros(): void {
-    this.cargarProductos();
+    this.filtroSubject.next(this.construirUrlFiltros());
   }
 
   limpiarFiltros(): void {
     this.categoriaSeleccionada = '';
     this.precioMaximo = 5000;
-    this.cargarProductos();
+    this.aplicarFiltros();
+  }
+
+  private construirUrlFiltros(): string {
+    let url = `/api/productos/filtrar?`;
+    if (this.categoriaSeleccionada) url += `categoria=${this.categoriaSeleccionada}&`;
+    if (this.precioMaximo) url += `precioMax=${this.precioMaximo}`;
+    return url;
   }
 }

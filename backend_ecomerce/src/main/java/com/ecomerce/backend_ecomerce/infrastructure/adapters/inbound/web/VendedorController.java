@@ -14,7 +14,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/vendedores")
-@CrossOrigin(origins = "http://localhost:4200")
 public class VendedorController {
 
     private final RegistrarVendedorUseCase registrarVendedorUseCase;

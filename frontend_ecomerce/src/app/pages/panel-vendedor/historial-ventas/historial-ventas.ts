@@ -28,14 +28,14 @@ export class HistorialVentasComponent implements OnInit {
     const sesion = localStorage.getItem('usuario_sesion');
     if (!sesion) { this.cargando = false; return; }
     const datos = JSON.parse(sesion);
-    this.http.get<any>(`http://localhost:8080/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
+    this.http.get<any>(`/api/vendedores/usuario/${datos.idUsuario}`).subscribe({
       next: (v) => { this.idVendedor = v.idVendedor || v.id_vendedor; this.cargar(); },
       error: () => { this.cargando = false; this.cdr.markForCheck(); },
     });
   }
 
   private cargar(): void {
-    this.http.get<any[]>(`http://localhost:8080/api/vendedor-reportes/${this.idVendedor}/historial`).subscribe({
+    this.http.get<any[]>(`/api/vendedor-reportes/${this.idVendedor}/historial`).subscribe({
       next: (res) => { this.ventas = res; this.cargando = false; this.cdr.markForCheck(); },
       error: () => { this.cargando = false; this.cdr.markForCheck(); },
     });

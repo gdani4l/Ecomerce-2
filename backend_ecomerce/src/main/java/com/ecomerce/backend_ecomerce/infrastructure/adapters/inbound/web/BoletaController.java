@@ -17,7 +17,6 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/boletas")
-@CrossOrigin(origins = "http://localhost:4200")
 public class BoletaController {
 
     private final BoletaJpaRepository boletaJpaRepository;

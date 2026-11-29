@@ -51,7 +51,7 @@ export class AdminDashboardVentasComponent implements OnInit, AfterViewInit, OnD
   }
 
   cargarVentas(): void {
-    this.http.get<VentaVendedor[]>('http://localhost:8080/api/admin/ventas-por-vendedor').subscribe({
+    this.http.get<VentaVendedor[]>('/api/admin/ventas-por-vendedor').subscribe({
       next: (res) => {
         this.ventas = res;
         this.recalcularTotales();

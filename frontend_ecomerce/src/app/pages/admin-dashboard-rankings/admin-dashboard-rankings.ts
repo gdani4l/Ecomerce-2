@@ -63,14 +63,14 @@ export class AdminDashboardRankingsComponent implements OnInit, AfterViewInit, O
   cargar(): void {
     this.cargando = true;
 
-    this.http.get<ProductoTop[]>('http://localhost:8080/api/admin/productos-top?limite=10').subscribe({
+    this.http.get<ProductoTop[]>('/api/admin/productos-top?limite=10').subscribe({
       next: (res) => {
         this.productos = res;
         this.intentarFin();
       },
       error: () => this.intentarFin()
     });
-    this.http.get<VentaVendedor[]>('http://localhost:8080/api/admin/ventas-por-vendedor').subscribe({
+    this.http.get<VentaVendedor[]>('/api/admin/ventas-por-vendedor').subscribe({
       next: (res) => {
         this.vendedores = res.filter(v => v.totalVendido > 0).slice(0, 10);
         this.intentarFin();

@@ -43,7 +43,7 @@ export class ProductoComponent implements OnInit {
     this.relacionados = [];
     this.cdr.markForCheck();
 
-    this.http.get<any>(`http://localhost:8080/api/productos/detalle/${id}`).subscribe({
+    this.http.get<any>(`/api/productos/detalle/${id}`).subscribe({
       next: (res) => {
         this.producto = res;
         if (this.producto.imagenes && this.producto.imagenes.length > 0) {
@@ -62,7 +62,7 @@ export class ProductoComponent implements OnInit {
 
   cargarRelacionados(): void {
     if (!this.producto?.idCategoria) return;
-    this.http.get<any[]>('http://localhost:8080/api/productos/inicio').subscribe({
+    this.http.get<any[]>('/api/productos/inicio').subscribe({
       next: (res) => {
         this.relacionados = res
           .filter(

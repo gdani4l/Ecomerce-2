@@ -45,7 +45,7 @@ export class PerfilComponent implements OnInit {
       const datosSesion = JSON.parse(sesion);
       const idUsuario = datosSesion.idUsuario;
 
-      this.http.get<any>(`http://localhost:8080/api/perfil/usuario/${idUsuario}`).subscribe({
+      this.http.get<any>(`/api/perfil/usuario/${idUsuario}`).subscribe({
         next: (res) => {
           this.perfil = res;
           this.cargando = false;
@@ -97,7 +97,7 @@ export class PerfilComponent implements OnInit {
   }
 
   guardarCambios(): void {
-    this.http.put(`http://localhost:8080/api/perfil/actualizar`, this.perfil).subscribe({
+    this.http.put(`/api/perfil/actualizar`, this.perfil).subscribe({
       next: () => {
         this.mensajeGuardado = true;
         this.cargarDatosPerfil();

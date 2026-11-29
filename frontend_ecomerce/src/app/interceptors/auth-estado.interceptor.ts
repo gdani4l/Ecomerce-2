@@ -26,7 +26,11 @@ export const authEstadoInterceptor: HttpInterceptorFn = (req, next) => {
       if (isPlatformBrowser(platformId)) {
         const codigo = error?.error?.codigo;
 
-        if (error?.status === 401 || (error?.status === 403 && codigo === 'USUARIO_INACTIVO')) {
+        const esErrorDeSesion =
+          error?.status === 401 &&
+          ['NO_AUTENTICADO', 'TOKEN_INVALIDO'].includes(codigo);
+
+        if (esErrorDeSesion || (error?.status === 403 && codigo === 'USUARIO_INACTIVO')) {
           localStorage.removeItem('token');
           localStorage.removeItem('usuario_sesion');
           alertService.mostrar(

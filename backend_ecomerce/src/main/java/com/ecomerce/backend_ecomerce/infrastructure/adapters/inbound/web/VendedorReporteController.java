@@ -18,7 +18,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/vendedor-reportes")
-@CrossOrigin(origins = "http://localhost:4200")
 public class VendedorReporteController {
 
     private final VendedorReportePort vendedorReportePort;

@@ -40,7 +40,7 @@ export const sesionGuard: CanActivateFn = (route) => {
     }
   }
 
-  return http.get<any>(`http://localhost:8080/api/auth/estado/${usuario.idUsuario}`).pipe(
+  return http.get<any>(`/api/auth/estado/${usuario.idUsuario}`).pipe(
     map((res) => {
       if (res?.activo) {
         return true;

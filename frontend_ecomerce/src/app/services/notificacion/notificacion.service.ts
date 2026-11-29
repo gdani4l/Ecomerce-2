@@ -12,14 +12,14 @@ export class NotificacionService {
   public solicitudesPendientes = signal<number>(0);
 
   private intervalo: any = null;
+  private solicitudEnCurso = false;
 
   public iniciarSondeo(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    this.actualizarPendientes();
+    if (this.intervalo) return;
 
-    if (!this.intervalo) {
-      this.intervalo = setInterval(() => this.actualizarPendientes(), 30000);
-    }
+    this.actualizarPendientes();
+    this.intervalo = setInterval(() => this.actualizarPendientes(), 30000);
   }
 
   public detenerSondeo(): void {
@@ -30,11 +30,19 @@ export class NotificacionService {
   }
 
   public actualizarPendientes(): void {
+    if (this.solicitudEnCurso) return;
+
+    this.solicitudEnCurso = true;
     this.http
-      .get<{ pendientes: number }>('http://localhost:8080/api/admin/solicitudes-pendientes/count')
+      .get<{ pendientes: number }>('/api/admin/solicitudes-pendientes/count')
       .subscribe({
-        next: (res) => this.solicitudesPendientes.set(res.pendientes ?? 0),
-        error: () => {},
+        next: (res) => {
+          this.solicitudesPendientes.set(res.pendientes ?? 0);
+          this.solicitudEnCurso = false;
+        },
+        error: () => {
+          this.solicitudEnCurso = false;
+        },
       });
   }
 }

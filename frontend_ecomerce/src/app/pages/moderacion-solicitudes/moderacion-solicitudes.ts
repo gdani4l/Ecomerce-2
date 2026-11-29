@@ -27,7 +27,7 @@ export class ModeracionSolicitudesComponent implements OnInit {
   }
 
   cargarCategorias(): void {
-    this.http.get<any[]>('http://localhost:8080/api/categorias').subscribe({
+    this.http.get<any[]>('/api/categorias').subscribe({
       next: (res) => {
         this.categorias = res;
         this.cdr.markForCheck();
@@ -37,8 +37,8 @@ export class ModeracionSolicitudesComponent implements OnInit {
 
   cargarSolicitudes(): void {
     const url = this.vistaHistorial 
-      ? 'http://localhost:8080/api/solicitudes/historial' 
-      : 'http://localhost:8080/api/solicitudes/pendientes';
+      ? '/api/solicitudes/historial'
+      : '/api/solicitudes/pendientes';
     this.http.get<any[]>(url).subscribe({
       next: (res) => {
         this.solicitudes = res;
@@ -76,7 +76,7 @@ export class ModeracionSolicitudesComponent implements OnInit {
   moderarSolicitud(estado: 'APROBADO' | 'RECHAZADO'): void {
     if (!this.solicitudSeleccionada) return;
     const id = this.solicitudSeleccionada.idSolicitud;
-    this.http.put(`http://localhost:8080/api/solicitudes/${id}/estado`, { estado }).subscribe({
+    this.http.put(`/api/solicitudes/${id}/estado`, { estado }).subscribe({
       next: () => {
         this.mensajeExito = `La solicitud ha sido ${estado.toLowerCase()} de forma correcta.`;
         this.mensajeError = '';

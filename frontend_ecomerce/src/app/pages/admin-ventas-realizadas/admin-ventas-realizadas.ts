@@ -24,7 +24,7 @@ export class AdminVentasRealizadasComponent implements OnInit {
   }
 
   cargar(): void {
-    this.http.get<any[]>('http://localhost:8080/api/boletas/admin').subscribe({
+    this.http.get<any[]>('/api/boletas/admin').subscribe({
       next: (res) => {
         this.boletas = res;
         this.cargando = false;
@@ -52,7 +52,7 @@ export class AdminVentasRealizadasComponent implements OnInit {
     this.descargando = boleta.idBoleta;
     this.cdr.markForCheck();
     this.http
-      .get(`http://localhost:8080/api/boletas/${boleta.idBoleta}/descargar`, { responseType: 'blob' })
+      .get(`/api/boletas/${boleta.idBoleta}/descargar`, { responseType: 'blob' })
       .subscribe({
         next: (blob) => {
           const url = window.URL.createObjectURL(blob);

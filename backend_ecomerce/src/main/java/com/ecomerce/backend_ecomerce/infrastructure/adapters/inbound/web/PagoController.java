@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/pagos")
-@CrossOrigin(origins = "http://localhost:4200")
 public class PagoController {
 
     private final ConfirmarPagoUseCase confirmarPagoUseCase;

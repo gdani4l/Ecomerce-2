@@ -47,7 +47,7 @@ export class NuevaSolicitudComponent implements OnInit, OnDestroy {
   }
 
   cargarCategorias(): void {
-    this.http.get<any[]>('http://localhost:8080/api/categorias').subscribe({
+    this.http.get<any[]>('/api/categorias').subscribe({
       next: (res) => {
         this.categorias = res;
         this.cdr.markForCheck();
@@ -62,7 +62,7 @@ export class NuevaSolicitudComponent implements OnInit, OnDestroy {
         const datos = JSON.parse(sesion);
         const idUsuarioLogueado = datos.idUsuario;
         this.http
-          .get<any>(`http://localhost:8080/api/vendedores/usuario/${idUsuarioLogueado}`)
+          .get<any>(`/api/vendedores/usuario/${idUsuarioLogueado}`)
           .subscribe({
             next: (vendedor) => {
               this.idVendedor = vendedor.idVendedor || vendedor.id_vendedor;
@@ -157,7 +157,7 @@ export class NuevaSolicitudComponent implements OnInit, OnDestroy {
       formData.append('fotos', archivo);
     });
 
-    this.http.post('http://localhost:8080/api/solicitudes/registrar', formData).subscribe({
+    this.http.post('/api/solicitudes/registrar', formData).subscribe({
       next: () => {
         this.mensajeExito = 'Solicitud de venta registrada de forma exitosa';
         this.nombre = '';

@@ -28,6 +28,7 @@ import com.ecomerce.backend_ecomerce.ports.outbound.CategoriaRepositoryPort;
 import com.ecomerce.backend_ecomerce.ports.outbound.CompradorRepositoryPort;
 import com.ecomerce.backend_ecomerce.ports.outbound.PasswordEncryptorPort;
 import com.ecomerce.backend_ecomerce.ports.outbound.PerfilRepositoryPort;
+import com.ecomerce.backend_ecomerce.ports.outbound.ImageStoragePort;
 import com.ecomerce.backend_ecomerce.ports.outbound.PedidoRepositoryPort;
 import com.ecomerce.backend_ecomerce.ports.outbound.ProductoRepositoryPort;
 import com.ecomerce.backend_ecomerce.ports.outbound.ProductoDetalleRepositoryPort;
@@ -75,9 +76,9 @@ public class ApplicationConfig {
     @Bean
     public RegistrarSolicitudUseCase registrarSolicitudUseCase(
             com.ecomerce.backend_ecomerce.ports.outbound.SolicitudProductoRepositoryPort solicitudProductoRepositoryPort,
-            com.ecomerce.backend_ecomerce.infrastructure.adapters.outbound.cloudinary.CloudinaryAdapter cloudinaryAdapter) {
+            ImageStoragePort imageStoragePort) {
         return new com.ecomerce.backend_ecomerce.application.services.SolicitudProductoService(
-                solicitudProductoRepositoryPort, cloudinaryAdapter);
+                solicitudProductoRepositoryPort, imageStoragePort);
     }
 
     @Bean

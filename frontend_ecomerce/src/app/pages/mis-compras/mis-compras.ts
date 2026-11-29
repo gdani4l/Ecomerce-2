@@ -32,7 +32,7 @@ export class MisComprasComponent implements OnInit {
       return;
     }
     const datos = JSON.parse(sesion);
-    this.http.get<any[]>(`http://localhost:8080/api/compras/usuario/${datos.idUsuario}`).subscribe({
+    this.http.get<any[]>(`/api/compras/usuario/${datos.idUsuario}`).subscribe({
       next: (res) => {
         this.compras = (res || []).filter((c) => c.estado === 'PAGADO');
         this.cargando = false;
@@ -64,7 +64,7 @@ export class MisComprasComponent implements OnInit {
     this.cdr.markForCheck();
 
     this.http
-      .get(`http://localhost:8080/api/boletas/pedido/${idPedido}/comprador`, { responseType: 'blob' })
+      .get(`/api/boletas/pedido/${idPedido}/comprador`, { responseType: 'blob' })
       .subscribe({
         next: (blob) => {
           const url = window.URL.createObjectURL(blob);
